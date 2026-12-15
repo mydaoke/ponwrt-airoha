@@ -353,7 +353,6 @@ jobs:
           - 全新刷入后 PON 一般注册不上，需要先写入原厂的 \`bosa\` / \`ri\` 校准数据（ONU → 硬件身份）
           - 本仓库不含源码树，构建过程由 [\`${BUILD_REPO}\`](https://github.com/${BUILD_REPO}) 的工作流复现
           - 标签 \`${TAG}\` 由三个上游提交的哈希生成，同名标签已存在说明这次没有新提交
-          - 本固件不提供独立 kmod 软件源，也不含 90-kmod.list / kmod-core.pem；内核模块需随固件编译
           EOF
           cat release-notes.md
 
