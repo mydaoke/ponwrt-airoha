@@ -22,7 +22,7 @@ import urllib.error
 import urllib.request
 
 API = "https://api.github.com"
-DEFAULT_REPO = "239239xyz/ponwrt-airoha"
+DEFAULT_REPO = "mydaoke/ponwrt-airoha"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
