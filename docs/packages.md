@@ -1,6 +1,6 @@
 # 软件包说明
 
-这份文档回答三件事：**固件里预装了什么**、**还能不能装额外包**、**想加包该改哪里**。
+这份文档回答三件事：**固件里预装了什么**、**想加包该改哪里**、**已知装不了什么**。
 
 ## 一、固件里预装的（精简版）
 
@@ -17,16 +17,7 @@
 其余都是上游基线（`configs/an7581.config` + `configs/release.config`）带出来的基础件——
 内核、`base-files`、`dnsmasq`、`firewall4`、`odhcpd`、PON 驱动与用户态栈等，不在这里重复列。
 
-## 二、不再提供独立 kmod 软件源
-
-本项目不再维护单独的 kmod / 插件软件源，固件里也不再有 `90-kmod.list` 和 `kmod-core.pem`。
-内核模块与固件内核版本严格绑定，官方 target 源已在首次启动时移除，因此不能用
-`apk add kmod-xxx` 追加内核模块。
-
-固件保留上游官方用户态软件包源（base / luci / packages / routing / telephony），只适合安装
-纯用户态包；是否能与当前固件 ABI 匹配需自行验证。需要稳定增加功能，推荐直接加进固件重新编译。
-
-## 三、想加包？改 `configs/custom.config`
+## 二、想加包？改 `configs/custom.config`
 
 1. 编辑 `configs/custom.config`：
    ```
@@ -36,9 +27,9 @@
 2. 跑一次 **PonWrt 云编译**（勾 `force`）
 3. 刷 Release 里新的 `.itb`
 
-官方 feed 里没有的第三方包，需要在工作流里补 `git clone` 步骤；不再有白名单 / 软件源构建流程。
+官方 feed 里没有的第三方包，需要在工作流里补 `git clone` 步骤。
 
-## 四、怎么确认真的装上了
+## 三、怎么确认真的装上了
 
 ```sh
 apk info -e <包名>                       # 是否已安装
@@ -48,7 +39,7 @@ ls /usr/lib/lua/luci/i18n/ | grep xxx    # 中文翻译是否在
 
 LuCI 界面强刷（`Ctrl+F5`）后菜单才会出现。
 
-## 五、已知装不了的
+## 四、已知装不了的
 
 | 包 | 原因 |
 |---|---|
