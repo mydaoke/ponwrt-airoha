@@ -24,7 +24,7 @@
 本项目遵循上游许可证分发：
 
 - 固件源码基于 **GPL-2.0**，对应源码可从 [pbs05/ponwrt](https://github.com/pbs05/ponwrt) 获取
-- 本项目的构建配置、工作流与脚本在 [ponwrt-airoha](https://github.com/239239xyz/ponwrt-airoha) 公开
+- 本项目的构建配置、工作流与脚本在 [ponwrt-airoha](https://github.com/mydaoke/ponwrt-airoha) 公开
 - 第三方组件（Tailscale 界面、MosDNS、natmapt、maofan 主题等）遵循其各自许可证，
   源码可从对应仓库获取
 
