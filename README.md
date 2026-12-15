@@ -39,7 +39,7 @@ Airoha **AN7581 / AN7583** 平台光猫（Nokia XG-040G-MD、XG-040G-MF 等）�
 **固件**
 
 ```
-https://github.com/239239xyz/ponwrt-airoha/releases
+https://github.com/mydaoke/ponwrt-airoha/releases
   ├── ponwrt-airoha-<平台>-<设备>-squashfs-sysupgrade.itb   刷这个
   ├── ponwrt-airoha-<平台>-<设备>-initramfs-recovery.itb    救砖用
   ├── sha256sums                                            校验
