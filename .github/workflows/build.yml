@@ -339,14 +339,6 @@ jobs:
           - 软件包页（系统 → 软件包）
           - 时区 Asia/Shanghai、简体中文、国内 NTP
 
-          ## 上游版本
-
-          | 上游 | 提交 |
-          | --- | --- |
-          | [pbs05/ponwrt](https://github.com/pbs05/ponwrt) | \`${PONWRT_SHA:0:8}\` |
-          | [pbs05/openwrt-pon-drivers](https://github.com/pbs05/openwrt-pon-drivers) | \`${DRIVERS_SHA:0:8}\` |
-          | [naoki66/OpenWrt_ONU_CONFIG](https://github.com/naoki66/OpenWrt_ONU_CONFIG) | \`${USERSPACE_SHA:0:8}\` |
-
           ## 说明
 
           - 目标平台：\`${TARGETS}\`
