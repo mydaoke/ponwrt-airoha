@@ -1,6 +1,6 @@
 # 软件包说明
 
-这份文档回答三件事：**固件里预装了什么**、**哪些包挪到了软件源**、**想加包该改哪里**。
+这份文档回答三件事：**固件里预装了什么**、**还能不能装额外包**、**想加包该改哪里**。
 
 ## 一、固件里预装的（精简版）
 
@@ -17,35 +17,16 @@
 其余都是上游基线（`configs/an7581.config` + `configs/release.config`）带出来的基础件——
 内核、`base-files`、`dnsmasq`、`firewall4`、`odhcpd`、PON 驱动与用户态栈等，不在这里重复列。
 
-## 二、挪到软件源的
+## 二、不再提供独立 kmod 软件源
 
-下面这些**不在镜像里**，刷完机按需 `apk add`：
+本项目不再维护单独的 kmod / 插件软件源，固件里也不再有 `90-kmod.list` 和 `kmod-core.pem`。
+内核模块与固件内核版本严格绑定，官方 target 源已在首次启动时移除，因此不能用
+`apk add kmod-xxx` 追加内核模块。
 
-- 全部 `kmod-*`（39 条白名单 + 依赖闭包）
-- Tailscale / ZeroTier / WireGuard / frpc / ttyd
-- MosDNS / SmartDNS / AdGuardHome / DDNS
-- UPnP / WOL / natmapt / banip
-- Samba4 / hd-idle
-- rtp2httpd / vlmcsd
-- maofan 主题
+固件保留上游官方用户态软件包源（base / luci / packages / routing / telephony），只适合安装
+纯用户态包；是否能与当前固件 ABI 匹配需自行验证。需要稳定增加功能，推荐直接加进固件重新编译。
 
-完整清单和分组见 [kmod.md](kmod.md)。
-
-**为什么这样分**
-
-镜像要小、要稳定；插件各自依赖不同，装进镜像就得为所有人编译，还占 flash。
-放源里则「用得着装、不用不占」。两者用同一份源码、同一套 feeds 编，依赖版本一致。
-
-## 三、想加包？先决定加在哪
-
-| 目标 | 改哪里 | 效果 |
-|---|---|---|
-| 开箱就有 | `configs/custom.config` 加 `CONFIG_PACKAGE_xxx=y` | 进镜像，占 flash，刷机后即存在 |
-| 用得着装 | `kmods.list` 加一行包名 | 进软件源，`apk add` 才装 |
-
-**别混**：加进 `kmods.list` 不会进镜像；加 `custom.config` 也不会让它在源里出现。
-
-### 加进固件（预装）
+## 三、想加包？改 `configs/custom.config`
 
 1. 编辑 `configs/custom.config`：
    ```
@@ -53,20 +34,9 @@
    CONFIG_PACKAGE_luci-i18n-xxx-zh-cn=y
    ```
 2. 跑一次 **PonWrt 云编译**（勾 `force`）
-3. 产物 Release 里刷新的 `.itb`
+3. 刷 Release 里新的 `.itb`
 
-### 加进软件源（按需安装）
-
-1. 编辑 `kmods.list`，按现有分组加包名（顺带加中文包）
-2. 跑一次 **KMOD 软件源**（勾 `force`）
-3. 设备上 `apk update && apk add xxx`
-
-`kmods.list` 是唯一来源——工作流会把它里面的 `kmod-*` 当内核模块、其余当插件，自动拼出
-`CONFIG_PACKAGE_<包名>=y`，不需要再改工作流。
-
-第三方包（官方 feed 没有的）还要在「拉取第三方插件源码」步骤里加一句 `git clone`，
-写法照现有的 `luci-app-mosdns` / `natmapt` / `maofan`。这类包**不锁版本**，跟随默认分支
-最新提交。
+官方 feed 里没有的第三方包，需要在工作流里补 `git clone` 步骤；不再有白名单 / 软件源构建流程。
 
 ## 四、怎么确认真的装上了
 
