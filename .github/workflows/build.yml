@@ -1,7 +1,7 @@
 name: PonWrt 云编译
 
 # 本仓库只放配置和工作流，不含源码树。
-# 每 6 小时检查一次上游提交，有更新才编译并发版；没更新直接跳过，不浪费算力。
+# 每周一 01:00（北京时间）检查一次上游提交，有更新才编译并发版；没更新直接跳过，不浪费算力。
 on:
   workflow_dispatch:
     inputs:
@@ -44,9 +44,6 @@ env:
   USERSPACE_REPO: naoki66/OpenWrt_ONU_CONFIG
   USERSPACE_REF: main
   KEEP_RELEASES: "3"
-  # kmod 源只发布 an7581 子目标的目录。an7583（XG-040G-MF）与它同属 target/linux/airoha，
-  # vermagic 完全一样，所以共用这套 kmod；等源里补了 an7583 目录再改这里。
-  KMOD_TARGET: an7581
 
 jobs:
   check:
@@ -182,28 +179,11 @@ jobs:
             echo "未配置 PONWRT_APK_PRIVATE_KEY，跳过签名"
           fi
 
-      - name: 固定 vermagic（与 kmod 源保持一致）
-        working-directory: openwrt
-        run: bash "$GITHUB_WORKSPACE/scripts/fix-vermagic.sh" airoha
-
       - name: 生成 .config
         working-directory: openwrt
         env:
           TARGET: ${{ matrix.target }}
         run: bash "$GITHUB_WORKSPACE/scripts/configure.sh" "$TARGET"
-
-      - name: 写入 kmod 软件源地址
-        working-directory: openwrt
-        env:
-          CORE_URL: https://kmod.198168.xyz
-        run: |
-          pv=$(sed -n 's/^KERNEL_PATCHVER:=//p' target/linux/airoha/Makefile)
-          kv=$pv$(sed -n "s/^LINUX_VERSION-$pv = //p" "target/linux/generic/kernel-$pv")
-          name="$kv~$(cat .vermagic)-r1"
-          mkdir -p files/etc/apk/repositories.d
-          echo "$CORE_URL/snapshot/targets/airoha/$KMOD_TARGET/$name/packages.adb" \
-            > files/etc/apk/repositories.d/90-kmod.list
-          echo "kmod 源：$name"
 
       - name: 缓存下载目录
         uses: actions/cache@v4
@@ -373,6 +353,7 @@ jobs:
           - 全新刷入后 PON 一般注册不上，需要先写入原厂的 \`bosa\` / \`ri\` 校准数据（ONU → 硬件身份）
           - 本仓库不含源码树，构建过程由 [\`${BUILD_REPO}\`](https://github.com/${BUILD_REPO}) 的工作流复现
           - 标签 \`${TAG}\` 由三个上游提交的哈希生成，同名标签已存在说明这次没有新提交
+          - 本固件不提供独立 kmod 软件源，也不含 90-kmod.list / kmod-core.pem；内核模块需随固件编译
           EOF
           cat release-notes.md
 
