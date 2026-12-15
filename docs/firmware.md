@@ -6,7 +6,6 @@
 
 - 上游：[pbs05/ponwrt](https://github.com/pbs05/ponwrt)，每次构建锁定到具体提交
 - **精简版**：只保留 ONU 菜单 + Argon 主题 + 软件包页 + 时区，不装任何附加插件
-- 本固件**不再提供独立的 kmod 软件源**；需要额外功能请在 `configs/custom.config` 里加包后重新编译
 - 14 台设备共用同一份内核，一轮构建约 2 小时
 
 ## 二、支持设备
@@ -85,7 +84,7 @@ Release 只保留最近 3 个版本。
 | 脚本 | 作用 |
 |---|---|
 | `92-ponwrt-defaults` | 时区 `Asia/Shanghai`、国内 NTP、LuCI 默认简体中文 |
-| `93-remove-target-feed` | 去掉官方 target 源（官方 airoha 的 kmod 与本固件内核不匹配） |
+| `93-remove-target-feed` | 去掉官方 target 源 |
 | `94-clean-feeds` | 注释掉公开镜像上不存在的 feed（`pon_drivers` / `pon_userspace` / `video`），避免 `apk update` 刷 404 警告 |
 
 ## 六、登录
@@ -121,14 +120,17 @@ Release 只保留最近 3 个版本。
 其余是上游基线带出来的基础件（内核、`base-files`、`dnsmasq`、`firewall4`、`odhcpd`、
 PON 驱动与用户态栈等）。完整说明见 [packages.md](packages.md)。
 
-## 十、装额外软件
+## 十、添加额外功能
 
-本固件**不再维护独立的 kmod / 插件软件源**，也不内置 `90-kmod.list` 或 `kmod-core.pem`。
-官方 target 源已在首次启动时移除，因此不能用 `apk add kmod-*` 追加内核模块。
+固件内置了上游官方用户态软件包源（base / luci / packages / routing / telephony），
+可按需用 `apk` 安装纯用户态包；是否能与当前固件 ABI 匹配需自行确认。
 
-固件仍保留上游官方用户态软件包源（base / luci / packages / routing / telephony），
-但包是否与当前固件 ABI 匹配需自行确认；最稳妥的方式是在 `configs/custom.config`
-里加包后重新编译固件。
+更稳妥的方式是在 `configs/custom.config` 里加包后重新编译固件：
+
+```
+CONFIG_PACKAGE_luci-app-xxx=y
+CONFIG_PACKAGE_luci-i18n-xxx-zh-cn=y
+```
 
 ## 十一、已知限制
 
@@ -138,7 +140,6 @@ PON 驱动与用户态栈等）。完整说明见 [packages.md](packages.md)。
 | **本机无 WiFi** | wifischedule、wifihistory 之类没意义 |
 | **旁路由模式** | 只有把网关指向它的设备，防火墙规则和 DNS 才经过它 |
 | **PON 校准数据不随固件走** | 每次全新刷机都要重新写 |
-| **无独立 kmod 软件源** | 内核模块只能随固件编译，不能在线追加 |
 
 ## 十二、出问题
 
@@ -146,7 +147,6 @@ PON 驱动与用户态栈等）。完整说明见 [packages.md](packages.md)。
 |---|---|
 | 刷完起不来 | 用 `initramfs-recovery.itb` 进 Web 恢复，再刷 sysupgrade |
 | PON 注册不上 | 先确认校准数据写了（ONU → 硬件身份） |
-| `apk add kmod-*` 失败 | 本固件已移除 kmod 软件源和官方 target 源，内核模块需随固件编译 |
 | `apk update` 有 404 警告 | `94-clean-feeds` 没跑（升级后首次启动才跑），可手动注释对应行 |
 | 想退回旧版本 | Release 里保留最近 3 个版本，直接刷旧的 `.itb` |
 
