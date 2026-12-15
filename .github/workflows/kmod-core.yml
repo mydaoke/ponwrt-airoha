@@ -1,6 +1,6 @@
 name: KMOD 软件源
 
-# 只编内核 + 全部内核模块，过滤成白名单后推到 239239xyz/kmod（GitHub Pages）。
+# 只编内核 + 全部内核模块，过滤成白名单后推到 mydaoke/kmod（GitHub Pages）。
 # 关键：与 build.yml 用同一个上游提交、同一套 feeds、同一份 .vermagic，
 # 这样固件和这里编出来的 kmod 依赖版本号才一致，才能互装。
 
@@ -31,7 +31,7 @@ env:
   DRIVERS_REF: main
   USERSPACE_REPO: naoki66/OpenWrt_ONU_CONFIG
   USERSPACE_REF: main
-  CORE_REPO: 239239xyz/kmod
+  CORE_REPO: mydaoke/kmod
   CORE_PATH: snapshot/targets/airoha/an7581
   CORE_URL: https://kmod.198168.xyz
 
