@@ -6,7 +6,6 @@ Airoha **AN7581 / AN7583** 平台光猫（Nokia XG-040G-MD、XG-040G-MF 等）�
 - 只有一条流水线：**PonWrt 云编译**（出 `.itb`）
 - 固件每周一 01:00（北京时间）检查一次上游，有更新才编，没更新直接跳过
 - 推送不会触发构建，改配置后需要手动 `Run workflow`
-- **不再提供独立的 kmod / 插件软件源**；内核模块需随固件编译
 
 ## 构建流程
 
@@ -35,10 +34,6 @@ https://github.com/mydaoke/ponwrt-airoha/releases
 # 2. 登录后按需在 configs/custom.config 里加包，重跑云编译
 ```
 
-本固件**不再内置独立 kmod 软件源**，也不再有 `90-kmod.list` / `kmod-core.pem`。
-官方 target 源已在首次启动时移除，因此不能用 `apk add kmod-*` 追加内核模块；
-需要额外功能请在 `configs/custom.config` 里加包后重新编译。
-
 ## 设备支持
 
 | 平台 | 台数 | 机型 |
@@ -65,7 +60,7 @@ scripts/
   build-local.sh         本地复现云端构建
 files/etc/
   uci-defaults/92-…      首次启动：时区、NTP、简体中文
-  uci-defaults/93-…      首次启动：移除官方 target 源（避免不匹配的 kmod）
+  uci-defaults/93-…      首次启动：移除官方 target 源
   uci-defaults/94-…      首次启动：注释掉公开镜像上 404 的 feed
 tools/push.py            没有 git 时用 API 推送本仓库
 docs/                    固件、包清单、声明
