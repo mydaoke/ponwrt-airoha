@@ -1,0 +1,8 @@
+#!/bin/sh
+# 首次启动：去掉官方 target 源。
+# 官方 airoha 目标的 kmod 与本固件内核不匹配，装了也加载不了；
+# 本固件不提供独立 kmod 软件源，只保留官方用户态软件包源。
+for f in /etc/apk/repositories.d/distfeeds.list /etc/opkg/distfeeds.conf; do
+	[ -f "$f" ] && sed -i '\#/targets/#d' "$f"
+done
+exit 0
