@@ -26,6 +26,7 @@
 | 网络唤醒 | `etherwake`、`luci-app-wol` + 中文 | Wake-on-LAN |
 | SmartDNS | `smartdns`、`luci-app-smartdns` + 中文 | DNS 分流与缓存 |
 | NATMap | `natmap`、`luci-app-natmap` + 中文 | NAT 端口映射 |
+| GitHub 加速 | `ghboost`、`luci-app-ghboost` + Lua 兼容依赖 | 黑猫加速，默认未启用 |
 | DNS / 网络 | `luci-app-ddns` + 中文、`ddns-scripts`、`ddns-scripts-cloudflare`、`dnsmasq-full`、`luci-app-firewall` + 中文、`luci-app-hqos`、`luci-app-rtp2httpd` + `rtp2httpd` + 中文、`luci-app-ttyd` + 中文 | DDNS、DNS、防火墙、流控、IPTV、Web 终端 |
 | 存储 / USB | `luci-app-diskman` + 中文、`e2fsprogs`、`f2fs-tools`、`mount-utils`、`usbutils`、`pciutils`、`kmod-fs-ext4` / `exfat` / `ntfs3` / `vfat`、`kmod-usb3` 等 | 磁盘管理与 USB 存储 |
 | CPU / 性能 | `luci-app-cpufreq` + `cpufreq` + 中文、`zram-swap`、`kmod-zram`、`coremark`、`bpftool-minimal`、`autocore`、`htop`、`iperf3`、`ethtool`、`tcpdump`、`yq`、`curl` | CPU 调频、ZRAM、性能测试 |
@@ -36,6 +37,9 @@
 > XG-040G-MD 没有 WiFi，不预装 WiFi 驱动和无线工具（`wpad-openssl`、`wireless-regdb`、
 > `iw`、`kmod-cfg80211`、`kmod-mac80211`、`kmod-mt7915e`、`kmod-mt7916-firmware`）；
 > `iwinfo` / `rpcd-mod-iwinfo` 等 LuCI 状态页基础依赖保留。
+>
+> `ghboost` 默认处于关闭状态；首次使用请在 LuCI「服务 → 黑猫加速」启用，并把页面生成的
+> CA 证书安装到客户端。
 
 ### 主要第三方来源
 
@@ -47,6 +51,7 @@
 | PON 驱动 | [pbs05/openwrt-pon-drivers](https://github.com/pbs05/openwrt-pon-drivers) |
 | Maofan 主题 / 仪表盘 | [huladabang/luci-theme-maofan](https://github.com/huladabang/luci-theme-maofan) |
 | Footstrap 主题 | [VizzleTF/luci-theme-footstrap](https://github.com/VizzleTF/luci-theme-footstrap) |
+| GitHub 加速 | [wzdddyy/luci-app-ghboost](https://github.com/wzdddyy/luci-app-ghboost) |
 | Airoha NPU 状态页 | [rchen14b/luci-app-airoha-npu](https://github.com/rchen14b/luci-app-airoha-npu) |
 | 其它社区应用 | ImmortalWrt / OpenWrt feeds |
 
