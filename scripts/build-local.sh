@@ -18,8 +18,8 @@ esac
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 
 if [ ! -d "$SRC/.git" ]; then
-  echo "==> 克隆 pbs05/ponwrt 到 $SRC"
-  git clone --filter=blob:none https://github.com/pbs05/ponwrt.git "$SRC"
+  echo "==> 克隆 wuziwei/ponwrt-AN7581 到 $SRC"
+  git clone --filter=blob:none https://github.com/wuziwei/ponwrt-AN7581.git "$SRC"
 fi
 
 cd "$SRC"
