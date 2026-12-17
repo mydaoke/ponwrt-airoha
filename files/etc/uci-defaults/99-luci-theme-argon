@@ -4,6 +4,7 @@ uci -q set luci.themes.Argon='/luci-static/argon'
 uci -q set luci.main.mediaurlbase='/luci-static/argon'
 uci -q delete luci.themes.Maofan
 uci -q delete luci.themes.Footstrap
+uci -q delete luci.themes.Vantage
 uci -q commit luci
 rm -rf /tmp/luci-indexcache* /tmp/luci-modulecache/* 2>/dev/null
 exit 0

@@ -51,6 +51,20 @@ if p.exists():
 pathlib.Path("files/usr/libexec/honk-ppe-gate.sh").unlink(missing_ok=True)
 PY
 
+echo "==> 移除 Honk 与多余主题残留文件"
+rm -rf package/luci-theme-maofan package/luci-app-maofan package/maofan-data package/maofan-stun \
+       package/luci-theme-footstrap package/luci-theme-vantage package/luci-app-vantage \
+       files/etc/config/vantage files/etc/config/vantage_theme \
+       files/usr/lib/lua/luci/i18n/vantage-theme.zh-cn.lmo files/usr/lib/lua/luci/i18n/vantage.zh-cn.lmo \
+       files/usr/share/luci/menu.d/luci-app-vantage.json \
+       files/usr/share/rpcd/acl.d/luci-app-vantage.json files/usr/share/rpcd/acl.d/luci-theme-vantage.json \
+       files/usr/share/rpcd/ucode/luci.vantage \
+       files/usr/share/ucode/luci/template/themes/vantage \
+       files/www/luci-static/resources/menu-vantage.js \
+       files/www/luci-static/resources/vantage-theme files/www/luci-static/resources/vantage \
+       files/www/luci-static/resources/view/vantage files/www/luci-static/vantage \
+       files/usr/bin/sb-honk
+
 echo "==> 移除 WiFi 相关文件（XG-040G-MD 无 WiFi）"
 rm -rf files/etc/Wireless
 rm -f files/etc/init.d/mt7916-an-eeprom \

@@ -147,7 +147,7 @@ jobs:
         run: |
           bash scripts/customize.sh
 
-      - name: 移除 Honk 加速配置
+      - name: 移除 Honk 加速配置与多余主题文件
         working-directory: openwrt
         run: |
           python3 - <<'PY'
@@ -168,6 +168,8 @@ jobs:
               print("已移除 99-custom-settings 中的 Honk 防火墙门控")
           pathlib.Path("files/usr/libexec/honk-ppe-gate.sh").unlink(missing_ok=True)
           PY
+          # 上游 customize.sh 仍会拉取已禁用的主题和 Honk 文件，先清掉避免进入 rootfs
+          rm -rf package/luci-theme-maofan package/luci-app-maofan package/maofan-data package/maofan-stun                  package/luci-theme-footstrap package/luci-theme-vantage package/luci-app-vantage                  files/etc/config/vantage files/etc/config/vantage_theme                  files/usr/lib/lua/luci/i18n/vantage-theme.zh-cn.lmo files/usr/lib/lua/luci/i18n/vantage.zh-cn.lmo                  files/usr/share/luci/menu.d/luci-app-vantage.json                  files/usr/share/rpcd/acl.d/luci-app-vantage.json files/usr/share/rpcd/acl.d/luci-theme-vantage.json                  files/usr/share/rpcd/ucode/luci.vantage                  files/usr/share/ucode/luci/template/themes/vantage                  files/www/luci-static/resources/menu-vantage.js                  files/www/luci-static/resources/vantage-theme files/www/luci-static/resources/vantage                  files/www/luci-static/resources/view/vantage files/www/luci-static/vantage                  files/usr/bin/sb-honk
 
       - name: 移除 WiFi 相关文件（XG-040G-MD 无 WiFi）
         working-directory: openwrt
