@@ -1,6 +1,6 @@
-# PonWrt 自动构建（Airoha AN7581 / AN7583）
+# PonWrt 自动构建（Nokia XG-040G-MD）
 
-Airoha **AN7581 / AN7583** 平台光猫（Nokia XG-040G-MD、XG-040G-MF 等）的固件云端编译，基于 [wuziwei/ponwrt-AN7581](https://github.com/wuziwei/ponwrt-AN7581) 源码。
+Nokia **XG-040G-MD**（Airoha AN7581）光猫的固件云端编译，基于 [wuziwei/ponwrt-AN7581](https://github.com/wuziwei/ponwrt-AN7581) 源码。
 
 - 仓库里**没有源码树**，只有工作流、配置和脚本，全部公开可查
 - 只有一条流水线：**PonWrt 云编译**（出 `.itb`）
@@ -13,7 +13,7 @@ Airoha **AN7581 / AN7583** 平台光猫（Nokia XG-040G-MD、XG-040G-MF 等）�
 周一 01:00（北京时间）
       │ 检查三个上游提交
       ▼
-上游有更新 → PonWrt 云编译（14 台设备，约 2 小时）→ Release 里的 .itb
+上游有更新 → PonWrt 云编译（仅 Nokia XG-040G-MD）→ Release 里的 .itb
 上游没变   → 跳过
 ```
 
@@ -38,23 +38,19 @@ https://github.com/mydaoke/ponwrt-airoha/releases
 
 ## 设备支持
 
-| 平台 | 台数 | 机型 |
+| 平台 | 设备 | 镜像 |
 |---|---|---|
-| AN7581 | 12 | Nokia XG-040G-MD / TF；烽火 AN4475-g2 / HG5382a / HG5585f-ct / HG5585f-cu；Gemtek XG2010G / W1700K；Quantum Q1000K；Unionman UNG00A；ZNXT ZN504XG-D / ZN515XG-D |
-| AN7583 | 2 | Nokia XG-040G-MF、XG-040G-MF-ubi |
+| AN7581 | Nokia XG-040G-MD | `ponwrt-airoha-an7581-nokia_xg-040g-md-ubi-*.itb` |
 
-`-usb-sfp` 变体和 `nokia_valyrian` 不编（前者 USB3 与第二个 2.5G 口二选一，后者上游没有固件镜像）。
-
-所有设备**共用同一份内核**。
+当前只编译 **Nokia XG-040G-MD（`nokia_xg-040g-md-ubi`）**；其它机型、AN7583 和 `-usb-sfp` 变体均不编译。
 
 ## 目录
 
 ```
 .github/workflows/
-  build.yml            固件：检查上游 → 编译 14 台设备 → 发布 Release
+  build.yml            固件：检查上游 → 编译 Nokia XG-040G-MD → 发布 Release
 configs/
-  devices/an7581.config   AN7581 要编哪 12 台
-  devices/an7583.config   AN7583 要编哪 2 台
+  devices/an7581.config   只编 Nokia XG-040G-MD（nokia_xg-040g-md-ubi）
   custom.config           覆盖层（ONU 菜单、主题、软件包页、时区）
 scripts/
   check-upstream.sh      三个上游提交 → 发布标签
