@@ -390,7 +390,7 @@ jobs:
           - 主题：Argon、Bootstrap、Footstrap、Maofan
           - 软件包页（系统 → 软件包）
           - 时区 Asia/Shanghai、简体中文、国内 NTP
-          - Tailscale NG、上网时间控制、Hqos、RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等
+          - Tailscale NG、上网时间控制、Vlmcsd KMS、网络唤醒、SmartDNS、NATMap、Hqos、RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等
 
           ## 说明
 
