@@ -8,8 +8,8 @@
 - 只编译 **Nokia XG-040G-MD**（`nokia_xg-040g-md-ubi`）
 - 预装软件由上游 `configs/an7581.config`、`configs/release.config` 和本仓库
   `configs/custom.config` 合并决定，主要包括 ONU / PON 菜单、主题、Tailscale NG、
-  上网时间控制、Vlmcsd KMS、网络唤醒、SmartDNS、NATMap、Hqos、RTP2HTTPD、Ttyd、
-  DDNS、Diskman、CPU 频率等；完整列表见 [packages.md](packages.md)
+  上网时间控制、Vlmcsd KMS、网络唤醒、SmartDNS、NATMap、GitHub 加速（ghboost）、Hqos、
+  RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等；完整列表见 [packages.md](packages.md)
 - 每次构建使用 GitHub Actions 缓存（ccache、host / toolchain、下载目录），后续编译更快
 
 ## 二、支持设备
@@ -92,6 +92,7 @@ Release 只保留最近 3 个版本。
 | 组网 / 控制 | `tailscale`、`luci-app-tailscale-ng` + 中文、`luci-app-timecontrol` |
 | KMS / 网络唤醒 | `vlmcsd`、`luci-app-vlmcsd` + 中文、`etherwake`、`luci-app-wol` + 中文 |
 | DNS / NAT | `smartdns`、`luci-app-smartdns` + 中文、`natmap`、`luci-app-natmap` + 中文 |
+| GitHub 加速 | `ghboost`、`luci-app-ghboost`（默认未启用，需安装 CA 证书） |
 | 存储 / 性能 | `luci-app-diskman`、`luci-app-cpufreq`、`zram-swap`、`htop`、`iperf3`、`ethtool` |
 | 系统 | `luci-app-package-manager`、`zoneinfo-asia`、简体中文、国内 NTP |
 
