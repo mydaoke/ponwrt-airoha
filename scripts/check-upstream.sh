@@ -4,7 +4,7 @@
 # 输出（写入 $GITHUB_OUTPUT）：
 #   changed         true / false
 #   tag             发布标签，形如 ponwrt-1a2b3c4d（由三个上游提交哈希生成）
-#   targets_json    ["an7581","an7583"]
+#   targets_json    ["an7581"]
 #   ponwrt_sha / drivers_sha / userspace_sha
 #
 # 判定规则：
@@ -56,8 +56,8 @@ raw_targets="${TARGETS:-an7581}"
 targets_json=""
 for target in ${raw_targets//,/ }; do
   case "$target" in
-    an7581|an7583) ;;
-    *) echo "不支持的目标平台：$target（只能是 an7581 或 an7583）" >&2; exit 1 ;;
+    an7581) ;;
+    *) echo "不支持的目标平台：$target（只能是 an7581）" >&2; exit 1 ;;
   esac
   targets_json="${targets_json:+$targets_json,}\"$target\""
 done
