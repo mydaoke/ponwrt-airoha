@@ -10,8 +10,8 @@ set -euo pipefail
 
 TARGET="${1:-}"
 case "$TARGET" in
-  an7581|an7583) ;;
-  *) echo "用法: $0 <an7581|an7583>" >&2; exit 1 ;;
+  an7581) ;;
+  *) echo "用法: $0 <an7581>" >&2; exit 1 ;;
 esac
 
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
