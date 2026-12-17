@@ -14,9 +14,7 @@ on:
         type: choice
         options:
           - an7581
-          - an7581,an7583
-          - an7583
-        default: an7581,an7583
+        default: an7581
   # 定时检查上游：每周一 01:00（北京时间）= 周日 17:00 UTC
   # 有更新才编，没更新直接跳过（check 阶段比对 state.json 的 tag）
   schedule:
@@ -448,6 +446,7 @@ jobs:
           ## 说明
 
           - 目标平台：\`${TARGETS}\`
+          - 设备：Nokia XG-040G-MD（\`nokia_xg-040g-md-ubi\`）
           - 全新刷入后 PON 一般注册不上，需要先写入原厂的 \`bosa\` / \`ri\` 校准数据（ONU → 硬件身份）
           - 本仓库不含源码树，构建过程由 [\`${BUILD_REPO}\`](https://github.com/${BUILD_REPO}) 的工作流复现
           - 标签 \`${TAG}\` 由三个上游提交的哈希生成，同名标签已存在说明这次没有新提交
