@@ -17,6 +17,8 @@ Airoha **AN7581 / AN7583** 平台光猫（Nokia XG-040G-MD、XG-040G-MF 等）�
 上游没变   → 跳过
 ```
 
+编译时使用 GitHub Actions 缓存：`.ccache`、host / toolchain（`staging_dir/host*`、`staging_dir/tool*`）以及下载目录 `dl/`，后续构建可直接复用；配置或上游提交变化时会自动生成新的缓存键。
+
 ## 产物在哪
 
 ```
