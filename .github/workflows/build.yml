@@ -36,7 +36,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PONWRT_REPO: pbs05/ponwrt
+  PONWRT_REPO: wuziwei/ponwrt-AN7581
   PONWRT_REF: master
   DRIVERS_REPO: pbs05/openwrt-pon-drivers
   DRIVERS_REF: main
@@ -332,12 +332,13 @@ jobs:
           | \`*-initramfs-recovery.itb\` | 恢复镜像，救砖时在 U-Boot Web 恢复里用 |
           | \`sha256sums\` | 校验和，\`sha256sum -c sha256sums\` |
 
-          ## 精简版包含
+          ## 预装包含
 
-          - Argon 主题
           - ONU 菜单：状态、硬件身份、认证、上网、IPTV、语音、诊断
+          - 主题：Argon、Bootstrap、Footstrap、Maofan
           - 软件包页（系统 → 软件包）
           - 时区 Asia/Shanghai、简体中文、国内 NTP
+          - Honk、Hqos、RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等
 
           ## 说明
 
@@ -352,7 +353,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.check.outputs.tag }}
-          name: PonWrt ${{ needs.check.outputs.tag }} 精简版
+          name: PonWrt ${{ needs.check.outputs.tag }} 固件
           body_path: release-notes.md
           files: |
             release/*.itb
