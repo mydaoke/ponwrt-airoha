@@ -18,7 +18,7 @@ PONWRT_REPO="${PONWRT_REPO:-wuziwei/ponwrt-AN7581}"
 PONWRT_REF="${PONWRT_REF:-master}"
 DRIVERS_REPO="${DRIVERS_REPO:-pbs05/openwrt-pon-drivers}"
 DRIVERS_REF="${DRIVERS_REF:-main}"
-USERSPACE_REPO="${USERSPACE_REPO:-naoki66/OpenWrt_ONU_CONFIG}"
+USERSPACE_REPO="${USERSPACE_REPO:-pbs05/openwrt-pon-userspace}"
 USERSPACE_REF="${USERSPACE_REF:-main}"
 
 : "${GH_TOKEN:?缺少 GH_TOKEN}"

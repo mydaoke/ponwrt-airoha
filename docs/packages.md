@@ -17,12 +17,12 @@
 
 | 类别 | 包 | 作用 |
 |---|---|---|
-| ONU / PON | `luci-app-onu` + 中文、`luci-app-pon-status` | ONU 菜单与状态页 PON 卡片 |
+| PON 菜单 | `luci-app-pon` + 中文（固件默认） | PON 状态、配置、硬件身份与调试日志 |
 | PON / 硬件 | `luci-app-airoha-npu`、`airoha-ponctl`、`airoha-pond`、`airoha-pon-debug`、`airoha-en7581-npu-firmware`、`airoha-en8811h-firmware`、`kmod-airoha-xpon`、`kmod-airoha-pon-frontend` | PON 用户态、驱动、调试与 NPU |
-| 主题 | `luci-theme-argon`、`luci-theme-bootstrap`、`luci-theme-footstrap`、`luci-theme-maofan`、`luci-app-maofan`、`maofan-data`、`maofan-stun` | LuCI 主题与 Maofan 数据，默认 Maofan |
+| 主题 | `luci-theme-argon`、`luci-theme-bootstrap` | Argon 默认主题；已移除 Maofan、Footstrap |
 | Tailscale NG | `tailscale`、`luci-app-tailscale-ng` + 中文 | Tailscale 组网与 LuCI 管理 |
 | 上网时间控制 | `luci-app-timecontrol` | 上网时间 / 黑白名单控制 |
-| Vlmcsd KMS | `vlmcsd`、`luci-app-vlmcsd` + 中文 | KMS 激活服务 |
+| KMS 服务器 | `vlmcsd`、`luci-app-vlmcsd` + 中文 | KMS 激活服务（菜单名：KMS 服务器） |
 | 网络唤醒 | `etherwake`、`luci-app-wol` + 中文 | Wake-on-LAN |
 | SmartDNS | `smartdns`、`luci-app-smartdns` + 中文 | DNS 分流与缓存 |
 | NATMap | `natmap`、`luci-app-natmap` + 中文 | NAT 端口映射 |
@@ -47,10 +47,8 @@
 |---|---|
 | Tailscale NG | [vad-b/luci-app-tailscale-ng](https://github.com/vad-b/luci-app-tailscale-ng) |
 | 上网时间控制 | [gaobin89/luci-app-timecontrol](https://github.com/gaobin89/luci-app-timecontrol) |
-| ONU 菜单 / PON 用户态 | [naoki66/OpenWrt_ONU_CONFIG](https://github.com/naoki66/OpenWrt_ONU_CONFIG) |
+| PON 用户态（固件默认） | [pbs05/openwrt-pon-userspace](https://github.com/pbs05/openwrt-pon-userspace) |
 | PON 驱动 | [pbs05/openwrt-pon-drivers](https://github.com/pbs05/openwrt-pon-drivers) |
-| Maofan 主题 / 仪表盘 | [huladabang/luci-theme-maofan](https://github.com/huladabang/luci-theme-maofan) |
-| Footstrap 主题 | [VizzleTF/luci-theme-footstrap](https://github.com/VizzleTF/luci-theme-footstrap) |
 | GitHub 加速 | [wzdddyy/luci-app-ghboost](https://github.com/wzdddyy/luci-app-ghboost) |
 | Airoha NPU 状态页 | [rchen14b/luci-app-airoha-npu](https://github.com/rchen14b/luci-app-airoha-npu) |
 | 其它社区应用 | ImmortalWrt / OpenWrt feeds |

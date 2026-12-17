@@ -25,29 +25,11 @@ fi
 cd "$SRC"
 echo "==> 当前上游提交：$(git log -1 --format='%h %ci %s')"
 
-echo "==> 切换 PON 用户态 feed"
-grep -q pon_userspace feeds.conf.default || {
-  echo "feeds.conf.default 里没有 pon_userspace"; exit 1; }
-sed -i "s|https://github.com/pbs05/openwrt-pon-userspace.git|https://github.com/naoki66/OpenWrt_ONU_CONFIG.git|" \
-  feeds.conf.default
-grep -q "github.com/naoki66/OpenWrt_ONU_CONFIG.git" feeds.conf.default || {
-  echo "feed 地址替换失败"; exit 1; }
-
 echo "==> 更新并安装 feeds"
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 
 echo "==> 准备上游定制包"
-python3 - <<'PY'
-import pathlib
-
-p = pathlib.Path("scripts/customize.sh")
-s = p.read_text(encoding="utf-8")
-old = 'if [ -d "./feeds/pon_userspace" ] && [ -f "$TOP_DIR/patches/08-pon-userspace-huawei-omci-me.patch" ]; then'
-if old in s:
-    p.write_text(s.replace(old, "if false; then", 1), encoding="utf-8")
-    print("已跳过与 naoki66 用户态不兼容的 OMCI 补丁")
-PY
 bash scripts/customize.sh
 
 echo "==> 移除 Honk 加速配置"

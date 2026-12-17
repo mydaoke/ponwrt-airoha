@@ -38,8 +38,8 @@ env:
   PONWRT_REF: master
   DRIVERS_REPO: pbs05/openwrt-pon-drivers
   DRIVERS_REF: main
-  # PON 用户态栈改用 naoki66 的 fork（luci-app-onu 取代 luci-app-pon）
-  USERSPACE_REPO: naoki66/OpenWrt_ONU_CONFIG
+  # 使用上游固件默认的 PON 用户态与 PON 菜单
+  USERSPACE_REPO: pbs05/openwrt-pon-userspace
   USERSPACE_REF: main
   KEEP_RELEASES: "3"
   CCACHE_COMPILERCHECK: '%compiler% -dumpmachine; %compiler% -dumpversion'
@@ -116,20 +116,6 @@ jobs:
           test "$(git rev-parse HEAD)" = "$SHA"
           git log -1 --format='%H %ci %s'
 
-      - name: 切换 PON 用户态 feed
-        working-directory: openwrt
-        env:
-          PON_USERSPACE: ${{ env.USERSPACE_REPO }}
-        run: |
-          grep -q pon_userspace feeds.conf.default || {
-            echo "feeds.conf.default 里没有 pon_userspace"; exit 1; }
-          sed -i "s|https://github.com/pbs05/openwrt-pon-userspace.git|https://github.com/${PON_USERSPACE}.git|" \
-            feeds.conf.default
-          if ! grep -q "github.com/${PON_USERSPACE}.git" feeds.conf.default; then
-            echo "feed 地址替换失败"; grep pon_userspace feeds.conf.default; exit 1
-          fi
-          grep -E "pon_userspace" feeds.conf.default
-
       - name: 更新并安装 feeds
         working-directory: openwrt
         run: |
@@ -159,18 +145,6 @@ jobs:
       - name: 准备上游定制包
         working-directory: openwrt
         run: |
-          # 上游 scripts/customize.sh 会拉取 Maofan / Footstrap 等第三方包并打补丁。
-          # 本仓库的 PON 用户态使用 naoki66 fork，跳过与其不兼容的 OMCI 补丁。
-          python3 - <<'CUSTOMIZE'
-          import pathlib
-
-          p = pathlib.Path("scripts/customize.sh")
-          s = p.read_text(encoding="utf-8")
-          old = 'if [ -d "./feeds/pon_userspace" ] && [ -f "$TOP_DIR/patches/08-pon-userspace-huawei-omci-me.patch" ]; then'
-          if old in s:
-              p.write_text(s.replace(old, "if false; then", 1), encoding="utf-8")
-              print("已跳过与 naoki66 用户态不兼容的 OMCI 补丁")
-          CUSTOMIZE
           bash scripts/customize.sh
 
       - name: 移除 Honk 加速配置
@@ -450,17 +424,17 @@ jobs:
 
           ## 预装包含
 
-          - ONU 菜单：状态、硬件身份、认证、上网、IPTV、语音、诊断
-          - 主题：Argon、Bootstrap、Footstrap、Maofan
+          - PON 菜单（固件默认 luci-app-pon）：状态、配置、硬件身份、调试日志
+          - 主题：Argon（默认）、Bootstrap；移除 Maofan、Footstrap
           - 软件包页（系统 → 软件包）
           - 时区 Asia/Shanghai、简体中文、国内 NTP
-          - Tailscale NG、上网时间控制、Vlmcsd KMS、网络唤醒、SmartDNS、NATMap、GitHub 加速（ghboost）、Hqos、RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等
+          - Tailscale NG、上网时间控制、KMS 服务器（Vlmcsd）、网络唤醒、SmartDNS、NATMap、GitHub 加速（ghboost）、Hqos、RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等
 
           ## 说明
 
           - 目标平台：\`${TARGETS}\`
           - 设备：Nokia XG-040G-MD（\`nokia_xg-040g-md-ubi\`）
-          - 全新刷入后 PON 一般注册不上，需要先写入原厂的 \`bosa\` / \`ri\` 校准数据（ONU → 硬件身份）
+          - 全新刷入后 PON 一般注册不上，需要先写入原厂的 \`bosa\` / \`ri\` 校准数据（网络 → PON → 配置 / 硬件身份）
           - 本仓库不含源码树，构建过程由 [\`${BUILD_REPO}\`](https://github.com/${BUILD_REPO}) 的工作流复现
           - 标签 \`${TAG}\` 由三个上游提交的哈希生成，同名标签已存在说明这次没有新提交
           EOF
