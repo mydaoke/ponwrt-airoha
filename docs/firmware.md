@@ -5,8 +5,12 @@
 ## 一、这是什么
 
 - 上游：[wuziwei/ponwrt-AN7581](https://github.com/wuziwei/ponwrt-AN7581)，每次构建锁定到具体提交
-- 预装：上游 `configs/release.config` 带出的 Hqos、RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等，加上本仓库叠加的 Tailscale NG、上网时间控制、Vlmcsd KMS、网络唤醒、SmartDNS、NATMap、ONU 菜单、Argon 主题、软件包页、时区
-- 只编译 Nokia XG-040G-MD（`nokia_xg-040g-md-ubi`）
+- 只编译 **Nokia XG-040G-MD**（`nokia_xg-040g-md-ubi`）
+- 预装软件由上游 `configs/an7581.config`、`configs/release.config` 和本仓库
+  `configs/custom.config` 合并决定，主要包括 ONU / PON 菜单、主题、Tailscale NG、
+  上网时间控制、Vlmcsd KMS、网络唤醒、SmartDNS、NATMap、Hqos、RTP2HTTPD、Ttyd、
+  DDNS、Diskman、CPU 频率等；完整列表见 [packages.md](packages.md)
+- 每次构建使用 GitHub Actions 缓存（ccache、host / toolchain、下载目录），后续编译更快
 
 ## 二、支持设备
 
@@ -14,8 +18,7 @@
 |---|---|---|
 | AN7581 | `nokia_xg-040g-md-ubi` | Nokia XG-040G-MD，当前唯一编译的机型 |
 
-其它机型、AN7583 和 `-usb-sfp` 变体均不编译。需要其它机型时，在
-`configs/devices/an7581.config` 里把对应设备行改成 `=y`。
+其它机型不编译；需要时可在 `configs/devices/an7581.config` 中调整设备开关后重新构建。
 
 ## 三、镜像文件
 
@@ -31,7 +34,8 @@ ponwrt-airoha-<平台>-<设备>-<类型>.itb
 | `initramfs-recovery` | 恢复镜像，救砖时在 U-Boot Web 恢复里用 |
 
 Release 里另有 `sha256sums` 和 `manifest.json`：
-`sha256sum -c sha256sums` 校验全部镜像，`manifest.json` 列出每个镜像的平台、设备、类型、大小和 sha256。
+`sha256sum -c sha256sums` 校验全部镜像，`manifest.json` 列出每个镜像的平台、设备、
+类型、大小和 sha256。
 
 Release 只保留最近 3 个版本。
 
@@ -43,7 +47,7 @@ Release 只保留最近 3 个版本。
 2. **务必先备份**，原厂校准和身份数据丢了很难恢复
 3. 之后用 [AN758x U-Boot](https://github.com/pbs05/uboot-an758x) 的 Web 恢复页刷 `.itb`
 
-已经在跑 UBI 版固件的机器：直接在 LuCI「系统 → 备份/升级」里刷 `sysupgrade` 包即可。
+已经在跑 UBI 版固件的机器：直接在 LuCI「系统 → 备份/升级」里刷 `sysupgrade` 镜像即可。
 
 ## 五、首次启动做了什么
 
@@ -57,7 +61,7 @@ Release 只保留最近 3 个版本。
 
 ## 六、登录
 
-- 后台：**http://192.168.1.1**（默认 LAN 地址，按需修改）
+- 后台：**http://192.168.1.1**（默认 LAN 地址，按实际情况修改）
 - 用户：`root`，密码：**无** —— 首次登录请立刻设置密码
 
 ## 七、恢复 PON 校准数据（必做）
@@ -83,7 +87,7 @@ Release 只保留最近 3 个版本。
 | 类别 | 内容 |
 |---|---|
 | ONU / PON | `luci-app-onu` + 中文、`luci-app-pon-status`、`luci-app-airoha-npu`、`airoha-ponctl` / `airoha-pond` |
-| 主题 | `luci-theme-argon`、`luci-theme-maofan`、`luci-theme-footstrap` 等，默认 Maofan |
+| 主题 | `luci-theme-argon`、`luci-theme-bootstrap`、`luci-theme-footstrap`、`luci-theme-maofan` 等，默认 Maofan |
 | 网络 | `luci-app-ddns`、`dnsmasq-full`、`luci-app-firewall`、`luci-app-hqos`、`luci-app-rtp2httpd` + `rtp2httpd`、`luci-app-ttyd` |
 | 组网 / 控制 | `tailscale`、`luci-app-tailscale-ng` + 中文、`luci-app-timecontrol` |
 | KMS / 网络唤醒 | `vlmcsd`、`luci-app-vlmcsd` + 中文、`etherwake`、`luci-app-wol` + 中文 |
@@ -91,8 +95,8 @@ Release 只保留最近 3 个版本。
 | 存储 / 性能 | `luci-app-diskman`、`luci-app-cpufreq`、`zram-swap`、`htop`、`iperf3`、`ethtool` |
 | 系统 | `luci-app-package-manager`、`zoneinfo-asia`、简体中文、国内 NTP |
 
-其余是上游带出的基础组件（内核、`base-files`、`dnsmasq`、`firewall4`、`odhcpd`、PON / WiFi 驱动等）。
-完整说明见 [packages.md](packages.md)。
+其余是上游带出的基础组件（内核、`base-files`、`dnsmasq`、`firewall4`、`odhcpd`、
+PON / WiFi 驱动等）。完整说明见 [packages.md](packages.md)。
 
 ## 十、添加额外功能
 
@@ -110,8 +114,7 @@ CONFIG_PACKAGE_luci-i18n-xxx-zh-cn=y
 
 | 限制 | 影响 |
 |---|---|
-| **纯 nftables，无 iptables** | passwall、ssr-plus、mwan3、syncdial 等装不了（空壳） |
-| **本机无 WiFi** | wifischedule、wifihistory 之类没意义 |
+| **纯 nftables，无 iptables** | passwall、ssr-plus、mwan3、syncdial 等不适用 |
 | **旁路由模式** | 只有把网关指向它的设备，防火墙规则和 DNS 才经过它 |
 | **PON 校准数据不随固件走** | 每次全新刷机都要重新写 |
 
