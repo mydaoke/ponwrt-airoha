@@ -195,6 +195,15 @@ jobs:
           pathlib.Path("files/usr/libexec/honk-ppe-gate.sh").unlink(missing_ok=True)
           PY
 
+      - name: 移除 WiFi 相关文件（XG-040G-MD 无 WiFi）
+        working-directory: openwrt
+        run: |
+          rm -rf files/etc/Wireless
+          rm -f files/etc/init.d/mt7916-an-eeprom \
+                files/etc/hotplug.d/firmware/10-mt7916-an-eeprom \
+                files/etc/hotplug.d/net/99-mt7916-cpu-affinity \
+                files/usr/libexec/mt7916-cpu-affinity.sh
+
       - name: 拉取第三方插件
         working-directory: openwrt
         run: |
