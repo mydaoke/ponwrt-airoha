@@ -1,53 +1,21 @@
 # 固件说明
 
-云端自动编译的 PonWrt 固件，面向 Airoha AN7581 / AN7583 平台的 GPON/EPON 光猫。
+云端自动编译的 PonWrt 固件，面向 Nokia XG-040G-MD（Airoha AN7581）光猫。
 
 ## 一、这是什么
 
 - 上游：[wuziwei/ponwrt-AN7581](https://github.com/wuziwei/ponwrt-AN7581)，每次构建锁定到具体提交
 - 预装：上游 `configs/release.config` 带出的 Hqos、RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等，加上本仓库叠加的 Tailscale NG、上网时间控制、Vlmcsd KMS、网络唤醒、SmartDNS、NATMap、ONU 菜单、Argon 主题、软件包页、时区
-- 14 台设备共用同一份内核，一轮构建约 2 小时
+- 只编译 Nokia XG-040G-MD（`nokia_xg-040g-md-ubi`）
 
 ## 二、支持设备
 
-**AN7581（12 台）**
-
-| 设备 | 备注 |
-|---|---|
-| `nokia_xg-040g-md-ubi` | 本项目主要验证机型 |
-| `nokia_xg-040g-tf-ubi` | 同芯片不同变体 |
-| `fiberhome_an4475-g2` | 烽火 |
-| `fiberhome_hg5382a` | 烽火 |
-| `fiberhome_hg5585f-ct` | 烽火 |
-| `fiberhome_hg5585f-cu` | 烽火 |
-| `gemtek_xg2010g` | Gemtek |
-| `gemtek_w1700k-ubi` | Gemtek |
-| `quantum_q1000k-ubi` | Quantum |
-| `unionman_ung00a` | Unionman |
-| `znxt_zn504xg-d` | ZNXT |
-| `znxt_zn515xg-d` | ZNXT |
-
-**AN7583（2 台）**
-
-| 设备 | 备注 |
-|---|---|
-| `nokia_xg-040g-mf` | Nokia XG-040G-MF |
-| `nokia_xg-040g-mf-ubi` | 同上，UBI 分区 |
-
-### 为什么没有 `-usb-sfp` 变体
-
-上游为部分机型提供了 `-usb-sfp` 变体。这块芯片的 **USB3 通道和一个 2.5G 口共用 PCS**，
-二选一：
-
-| 镜像 | USB | 2.5G 口 |
+| 平台 | 设备 | 说明 |
 |---|---|---|
-| 普通版（本仓库编的） | USB0 可跑 USB3 | 只有 `lan1` |
-| `-usb-sfp` 版 | 两路都降到 USB2 | `lan1` + `lan5`（SFP 笼子那条） |
+| AN7581 | `nokia_xg-040g-md-ubi` | Nokia XG-040G-MD，当前唯一编译的机型 |
 
-SFP 笼子就是插光模块的金属槽。如果你的机器没焊这个槽，普通版更划算（保住 USB3）；
-需要第二个 2.5G 口才要 `-usb-sfp`。两者 `SUPPORTED_DEVICES` 互相包含，可以互刷。
-
-需要时在 `configs/devices/an7581.config` 里打开对应机型即可。
+其它机型、AN7583 和 `-usb-sfp` 变体均不编译。需要其它机型时，在
+`configs/devices/an7581.config` 里把对应设备行改成 `=y`。
 
 ## 三、镜像文件
 
