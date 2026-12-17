@@ -86,6 +86,29 @@ cp -a "$tmp/ghboost/ghboost" package/extra/ghboost
 cp -a "$tmp/ghboost/luci-app-ghboost" package/extra/luci-app-ghboost
 rm -rf "$tmp"
 
+echo "==> 修复上网时间控制 Hosts 接口兼容"
+python3 - <<'PY'
+import pathlib
+
+p = pathlib.Path("package/extra/luci-app-timecontrol/htdocs/luci-static/resources/view/timecontrol/rules.js")
+if p.exists():
+    s = p.read_text(encoding="utf-8")
+    if "'require network';" not in s:
+        s = s.replace("'require rpc';\n", "'require rpc';\n'require network';\n", 1)
+    old = """	callHostHints: rpc.declare({
+    		object: 'luci-rpc',
+    		method: 'getHostHints',
+    		expect: { '': {} }
+    	}),
+
+    """
+    if old in s:
+        s = s.replace(old, "", 1)
+    s = s.replace("\t\t\tthis.callHostHints(),\n", "\t\t\tnetwork.getHostHints(),\n", 1)
+    p.write_text(s, encoding="utf-8")
+    print("已修复 luci-app-timecontrol 的 getHostHints 调用")
+PY
+
 echo "==> 叠加 files/ 覆盖层"
 mkdir -p files
 cp -a "$REPO_ROOT/files/." files/
