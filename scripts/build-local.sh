@@ -2,7 +2,6 @@
 # 本地复现云端构建（Ubuntu 22.04/24.04 或 WSL，至少 20 GB 空闲磁盘、8 GB 内存）。
 #
 #   ./scripts/build-local.sh an7581              # 源码放在 ./ponwrt
-#   ./scripts/build-local.sh an7583 ./work/ponwrt
 #
 # 首次会克隆上游源码（约 300 MB），之后复用同一份目录。
 set -euo pipefail
@@ -11,8 +10,8 @@ TARGET="${1:-}"
 SRC="${2:-./ponwrt}"
 
 case "$TARGET" in
-  an7581|an7583) ;;
-  *) echo "用法: $0 <an7581|an7583> [源码目录]" >&2; exit 1 ;;
+  an7581) ;;
+  *) echo "用法: $0 an7581 [源码目录]" >&2; exit 1 ;;
 esac
 
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
