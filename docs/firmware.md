@@ -1,11 +1,11 @@
 # 固件说明
 
-云端自动编译的 PonWrt 精简版固件，面向 Airoha AN7581 / AN7583 平台的 GPON/EPON 光猫。
+云端自动编译的 PonWrt 固件，面向 Airoha AN7581 / AN7583 平台的 GPON/EPON 光猫。
 
 ## 一、这是什么
 
-- 上游：[pbs05/ponwrt](https://github.com/pbs05/ponwrt)，每次构建锁定到具体提交
-- **精简版**：只保留 ONU 菜单 + Argon 主题 + 软件包页 + 时区，不装任何附加插件
+- 上游：[wuziwei/ponwrt-AN7581](https://github.com/wuziwei/ponwrt-AN7581)，每次构建锁定到具体提交
+- 预装：上游 `configs/release.config` 带出的 Honk、Hqos、RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等，加上本仓库叠加的 ONU 菜单、Argon 主题、软件包页、时区
 - 14 台设备共用同一份内核，一轮构建约 2 小时
 
 ## 二、支持设备
@@ -110,15 +110,18 @@ Release 只保留最近 3 个版本。
 
 ## 九、预装了什么
 
+主要用户可见软件：
+
 | 类别 | 内容 |
 |---|---|
-| PON | `luci-app-onu`、`luci-app-pon-status` |
-| 主题 | `luci-theme-argon` |
-| 系统 | `zoneinfo-asia`、国内 NTP、简体中文 |
-| 软件包页 | `luci-app-package-manager` |
+| ONU / PON | `luci-app-onu` + 中文、`luci-app-pon-status`、`luci-app-airoha-npu`、`airoha-ponctl` / `airoha-pond` |
+| 主题 | `luci-theme-argon`、`luci-theme-maofan`、`luci-theme-footstrap` 等，默认 Maofan |
+| 网络 | `luci-app-ddns`、`dnsmasq-full`、`luci-app-firewall`、`luci-app-hqos`、`honk` + `luci-app-honk`、`luci-app-rtp2httpd` + `rtp2httpd`、`luci-app-ttyd` |
+| 存储 / 性能 | `luci-app-diskman`、`luci-app-cpufreq`、`zram-swap`、`htop`、`iperf3`、`ethtool` |
+| 系统 | `luci-app-package-manager`、`zoneinfo-asia`、简体中文、国内 NTP |
 
-其余是上游基线带出来的基础件（内核、`base-files`、`dnsmasq`、`firewall4`、`odhcpd`、
-PON 驱动与用户态栈等）。完整说明见 [packages.md](packages.md)。
+其余是上游带出的基础组件（内核、`base-files`、`dnsmasq`、`firewall4`、`odhcpd`、PON / WiFi 驱动等）。
+完整说明见 [packages.md](packages.md)。
 
 ## 十、添加额外功能
 
