@@ -5,7 +5,7 @@
 ## 一、这是什么
 
 - 上游：[wuziwei/ponwrt-AN7581](https://github.com/wuziwei/ponwrt-AN7581)，每次构建锁定到具体提交
-- 预装：上游 `configs/release.config` 带出的 Honk、Hqos、RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等，加上本仓库叠加的 ONU 菜单、Argon 主题、软件包页、时区
+- 预装：上游 `configs/release.config` 带出的 Hqos、RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等，加上本仓库叠加的 Tailscale NG、上网时间控制、ONU 菜单、Argon 主题、软件包页、时区
 - 14 台设备共用同一份内核，一轮构建约 2 小时
 
 ## 二、支持设备
@@ -116,7 +116,8 @@ Release 只保留最近 3 个版本。
 |---|---|
 | ONU / PON | `luci-app-onu` + 中文、`luci-app-pon-status`、`luci-app-airoha-npu`、`airoha-ponctl` / `airoha-pond` |
 | 主题 | `luci-theme-argon`、`luci-theme-maofan`、`luci-theme-footstrap` 等，默认 Maofan |
-| 网络 | `luci-app-ddns`、`dnsmasq-full`、`luci-app-firewall`、`luci-app-hqos`、`honk` + `luci-app-honk`、`luci-app-rtp2httpd` + `rtp2httpd`、`luci-app-ttyd` |
+| 网络 | `luci-app-ddns`、`dnsmasq-full`、`luci-app-firewall`、`luci-app-hqos`、`luci-app-rtp2httpd` + `rtp2httpd`、`luci-app-ttyd` |
+| 组网 / 控制 | `tailscale`、`luci-app-tailscale-ng` + 中文、`luci-app-timecontrol` |
 | 存储 / 性能 | `luci-app-diskman`、`luci-app-cpufreq`、`zram-swap`、`htop`、`iperf3`、`ethtool` |
 | 系统 | `luci-app-package-manager`、`zoneinfo-asia`、简体中文、国内 NTP |
 
