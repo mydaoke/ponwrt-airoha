@@ -2,20 +2,30 @@
 
 这份文档回答三件事：**固件里预装了什么**、**想加包该改哪里**、**已知装不了什么**。
 
-## 一、固件里预装的（精简版）
+## 一、固件里预装的
 
-只保留四类，全部在 `configs/custom.config` 里显式选中：
+预装配置由两部分合并：
+
+- 上游 [wuziwei/ponwrt-AN7581](https://github.com/wuziwei/ponwrt-AN7581) 的
+  `configs/an7581.config` + `configs/release.config`
+- 本仓库的 `configs/custom.config`（叠加 / 覆盖少量项）
+
+主要用户可见软件：
 
 | 类别 | 包 | 作用 |
 |---|---|---|
-| PON | `luci-app-onu` + `luci-i18n-onu-zh-cn` | 配置、状态、认证、IPTV、语音 |
-| PON | `luci-app-pon-status` | 状态页的 PON 卡片（光功率、速率） |
-| 主题 | `luci-theme-argon` | 默认主题 |
-| 系统 | `zoneinfo-asia` | 时区数据 |
-| 界面 | `luci-app-package-manager` + 中文 | 「系统 → 软件包」页面 |
+| ONU / PON | `luci-app-onu` + 中文、`luci-app-pon-status` | ONU 菜单与状态卡片（本仓库叠加；上游的 `luci-app-pon` 已关闭） |
+| PON / 硬件 | `luci-app-airoha-npu`、`airoha-ponctl`、`airoha-pond`、`airoha-pon-debug` | PON 驱动、调试与 NPU 控制 |
+| 主题 | `luci-theme-argon`、`luci-theme-bootstrap`、`luci-theme-footstrap`、`luci-theme-maofan`、`luci-app-maofan` | 默认主题 Maofan（由上游 `99-custom-settings` 设置） |
+| 网络 | `luci-app-ddns` + 中文、`ddns-scripts`、`ddns-scripts-cloudflare`、`dnsmasq-full`、`luci-app-firewall`、`luci-app-hqos`、`honk` + `luci-app-honk`、`luci-app-rtp2httpd` + `rtp2httpd`、`luci-app-ttyd` + 中文 | DDNS、DNS、防火墙、流控、硬件加速、IPTV、终端 |
+| 存储 / USB | `luci-app-diskman` + 中文、`e2fsprogs`、`f2fs-tools`、`kmod-fs-ext4` / `exfat` / `ntfs3` / `vfat`、`kmod-usb3` 等、`usbutils`、`pciutils` | 磁盘管理与 USB 存储 |
+| CPU / 性能 | `luci-app-cpufreq` + `cpufreq`、`zram-swap`、`coremark`、`bpftool-minimal`、`htop`、`iperf3`、`ethtool` | CPU 调频、内存压缩与性能工具 |
+| 系统 / 界面 | `luci-app-package-manager` + 中文、`zoneinfo-asia`、简体中文、国内 NTP、`dropbear`、`uhttpd`、`firewall4`、`odhcpd` | 基础管理与界面 |
 
-其余都是上游基线（`configs/an7581.config` + `configs/release.config`）带出来的基础件——
-内核、`base-files`、`dnsmasq`、`firewall4`、`odhcpd`、PON 驱动与用户态栈等，不在这里重复列。
+其余是上游带出的基础库、内核模块、WiFi 与 PON 驱动等，不在这里逐一列出。
+
+> `configs` 里能看到 `passwall`、`rclone` 的 `INCLUDE_*` 选项，但主包没有选中；
+> `tailscale`、`msd_lite` 在 `release.config` 里已关闭，因此都不会预装。
 
 ## 二、想加包？改 `configs/custom.config`
 
