@@ -29,10 +29,13 @@
 | DNS / 网络 | `luci-app-ddns` + 中文、`ddns-scripts`、`ddns-scripts-cloudflare`、`dnsmasq-full`、`luci-app-firewall` + 中文、`luci-app-hqos`、`luci-app-rtp2httpd` + `rtp2httpd` + 中文、`luci-app-ttyd` + 中文 | DDNS、DNS、防火墙、流控、IPTV、Web 终端 |
 | 存储 / USB | `luci-app-diskman` + 中文、`e2fsprogs`、`f2fs-tools`、`mount-utils`、`usbutils`、`pciutils`、`kmod-fs-ext4` / `exfat` / `ntfs3` / `vfat`、`kmod-usb3` 等 | 磁盘管理与 USB 存储 |
 | CPU / 性能 | `luci-app-cpufreq` + `cpufreq` + 中文、`zram-swap`、`kmod-zram`、`coremark`、`bpftool-minimal`、`autocore`、`htop`、`iperf3`、`ethtool`、`tcpdump`、`yq`、`curl` | CPU 调频、ZRAM、性能测试 |
-| WiFi | `wireless-regdb`、`wpad-openssl`、`iw`、`iwinfo`、`kmod-cfg80211`、`kmod-mac80211`、`kmod-mt7915e`、`kmod-mt7916-firmware` | WiFi 驱动与工具 |
 | 系统 / 界面 | `luci-app-package-manager` + 中文、`zoneinfo-asia`、简体中文、国内 NTP、`dropbear`、`uhttpd`、`firewall4`、`odhcpd`、`dnsmasq` 等 | 基础管理与界面 |
 
 其余是上游带出的基础库、内核模块、设备固件和驱动，不在这里逐一列出。
+
+> XG-040G-MD 没有 WiFi，`wireless-regdb`、`wpad-openssl`、`iw`、`iwinfo`、
+> `kmod-cfg80211` / `kmod-mac80211`、`kmod-mt7915e` / `kmod-mt7916-firmware`、
+> `ucode-mod-nl80211` 等 WiFi 相关包不预装。
 
 ### 主要第三方来源
 
@@ -77,4 +80,5 @@ LuCI 界面强刷（`Ctrl+F5`）后菜单才会出现。
 |---|---|
 | `passwall` / `ssr-plus` / `mwan3` / `syncdial` | 依赖 iptables，本固件是纯 nftables，内核里没有 `xt_*` / `iptable_*` |
 | `luci-app-appfilter`（OAF） | 后端 `appfilter` 不在官方 feed，且历史实现是 iptables |
+| 需要 WiFi 的插件（`wifischedule` 等） | 本机没有 WiFi |
 | `docker` / `dockerman` | 需要额外内核模块和较大存储 |
