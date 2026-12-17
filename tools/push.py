@@ -124,7 +124,7 @@ def ensure_repo(tok: str, repo: str) -> None:
     print(f"创建仓库 {repo}")
     call(tok, "POST", f"{API}/user/repos", {
         "name": name,
-        "description": "PonWrt Airoha AN7581/AN7583 光猫固件云编译",
+        "description": "PonWrt Nokia XG-040G-MD 固件云编译",
         "homepage": "https://github.com/wuziwei/ponwrt-AN7581",
         "private": False,
         "auto_init": False,
