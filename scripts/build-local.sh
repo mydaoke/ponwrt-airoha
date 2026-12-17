@@ -84,6 +84,10 @@ tmp=$(mktemp -d)
 git clone --depth 1 https://github.com/gaobin89/luci-app-timecontrol.git "$tmp/timecontrol"
 rm -rf package/extra/luci-app-timecontrol
 cp -a "$tmp/timecontrol/luci-app-timecontrol" package/extra/luci-app-timecontrol
+rm -rf package/extra/ghboost package/extra/luci-app-ghboost
+git clone --depth 1 https://github.com/wzdddyy/luci-app-ghboost.git "$tmp/ghboost"
+cp -a "$tmp/ghboost/ghboost" package/extra/ghboost
+cp -a "$tmp/ghboost/luci-app-ghboost" package/extra/luci-app-ghboost
 rm -rf "$tmp"
 
 echo "==> 叠加 files/ 覆盖层"
