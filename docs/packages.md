@@ -20,6 +20,10 @@
 | 网络 | `luci-app-ddns` + 中文、`ddns-scripts`、`ddns-scripts-cloudflare`、`dnsmasq-full`、`luci-app-firewall`、`luci-app-hqos`、`luci-app-rtp2httpd` + `rtp2httpd`、`luci-app-ttyd` + 中文 | DDNS、DNS、防火墙、流控、IPTV、终端 |
 | Tailscale NG | `tailscale`、`luci-app-tailscale-ng` + 中文 | Tailscale 组网与 LuCI 管理 |
 | 上网时间控制 | `luci-app-timecontrol` | 上网时间/黑白名单控制 |
+| Vlmcsd KMS | `vlmcsd`、`luci-app-vlmcsd` + 中文 | KMS 激活服务 |
+| 网络唤醒 | `etherwake`、`luci-app-wol` + 中文 | Wake-on-LAN |
+| SmartDNS | `smartdns`、`luci-app-smartdns` + 中文 | DNS 分流与缓存 |
+| NATMap | `natmap`、`luci-app-natmap` + 中文 | NAT 端口映射 |
 | 存储 / USB | `luci-app-diskman` + 中文、`e2fsprogs`、`f2fs-tools`、`kmod-fs-ext4` / `exfat` / `ntfs3` / `vfat`、`kmod-usb3` 等、`usbutils`、`pciutils` | 磁盘管理与 USB 存储 |
 | CPU / 性能 | `luci-app-cpufreq` + `cpufreq`、`zram-swap`、`coremark`、`bpftool-minimal`、`htop`、`iperf3`、`ethtool` | CPU 调频、内存压缩与性能工具 |
 | 系统 / 界面 | `luci-app-package-manager` + 中文、`zoneinfo-asia`、简体中文、国内 NTP、`dropbear`、`uhttpd`、`firewall4`、`odhcpd` | 基础管理与界面 |
