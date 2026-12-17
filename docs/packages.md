@@ -33,9 +33,9 @@
 
 其余是上游带出的基础库、内核模块、设备固件和驱动，不在这里逐一列出。
 
-> XG-040G-MD 没有 WiFi，`wireless-regdb`、`wpad-openssl`、`iw`、`iwinfo`、
-> `kmod-cfg80211` / `kmod-mac80211`、`kmod-mt7915e` / `kmod-mt7916-firmware`、
-> `ucode-mod-nl80211` 等 WiFi 相关包不预装。
+> XG-040G-MD 没有 WiFi，不预装 WiFi 驱动和无线工具（`wpad-openssl`、`wireless-regdb`、
+> `iw`、`kmod-cfg80211`、`kmod-mac80211`、`kmod-mt7915e`、`kmod-mt7916-firmware`）；
+> `iwinfo` / `rpcd-mod-iwinfo` 等 LuCI 状态页基础依赖保留。
 
 ### 主要第三方来源
 
