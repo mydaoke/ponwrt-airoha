@@ -17,7 +17,9 @@
 | ONU / PON | `luci-app-onu` + 中文、`luci-app-pon-status` | ONU 菜单与状态卡片（本仓库叠加；上游的 `luci-app-pon` 已关闭） |
 | PON / 硬件 | `luci-app-airoha-npu`、`airoha-ponctl`、`airoha-pond`、`airoha-pon-debug` | PON 驱动、调试与 NPU 控制 |
 | 主题 | `luci-theme-argon`、`luci-theme-bootstrap`、`luci-theme-footstrap`、`luci-theme-maofan`、`luci-app-maofan` | 默认主题 Maofan（由上游 `99-custom-settings` 设置） |
-| 网络 | `luci-app-ddns` + 中文、`ddns-scripts`、`ddns-scripts-cloudflare`、`dnsmasq-full`、`luci-app-firewall`、`luci-app-hqos`、`honk` + `luci-app-honk`、`luci-app-rtp2httpd` + `rtp2httpd`、`luci-app-ttyd` + 中文 | DDNS、DNS、防火墙、流控、硬件加速、IPTV、终端 |
+| 网络 | `luci-app-ddns` + 中文、`ddns-scripts`、`ddns-scripts-cloudflare`、`dnsmasq-full`、`luci-app-firewall`、`luci-app-hqos`、`luci-app-rtp2httpd` + `rtp2httpd`、`luci-app-ttyd` + 中文 | DDNS、DNS、防火墙、流控、IPTV、终端 |
+| Tailscale NG | `tailscale`、`luci-app-tailscale-ng` + 中文 | Tailscale 组网与 LuCI 管理 |
+| 上网时间控制 | `luci-app-timecontrol` | 上网时间/黑白名单控制 |
 | 存储 / USB | `luci-app-diskman` + 中文、`e2fsprogs`、`f2fs-tools`、`kmod-fs-ext4` / `exfat` / `ntfs3` / `vfat`、`kmod-usb3` 等、`usbutils`、`pciutils` | 磁盘管理与 USB 存储 |
 | CPU / 性能 | `luci-app-cpufreq` + `cpufreq`、`zram-swap`、`coremark`、`bpftool-minimal`、`htop`、`iperf3`、`ethtool` | CPU 调频、内存压缩与性能工具 |
 | 系统 / 界面 | `luci-app-package-manager` + 中文、`zoneinfo-asia`、简体中文、国内 NTP、`dropbear`、`uhttpd`、`firewall4`、`odhcpd` | 基础管理与界面 |
@@ -25,7 +27,7 @@
 其余是上游带出的基础库、内核模块、WiFi 与 PON 驱动等，不在这里逐一列出。
 
 > `configs` 里能看到 `passwall`、`rclone` 的 `INCLUDE_*` 选项，但主包没有选中；
-> `tailscale`、`msd_lite` 在 `release.config` 里已关闭，因此都不会预装。
+> `msd_lite` 在 `release.config` 里已关闭；Honk 相关包已关闭，因此都不会预装。
 
 ## 二、想加包？改 `configs/custom.config`
 
