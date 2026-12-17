@@ -96,7 +96,7 @@ Release 只保留最近 3 个版本。
 | 系统 | `luci-app-package-manager`、`zoneinfo-asia`、简体中文、国内 NTP |
 
 其余是上游带出的基础组件（内核、`base-files`、`dnsmasq`、`firewall4`、`odhcpd`、
-PON / WiFi 驱动等）。完整说明见 [packages.md](packages.md)。
+PON 驱动等）。完整说明见 [packages.md](packages.md)。
 
 ## 十、添加额外功能
 
@@ -115,6 +115,7 @@ CONFIG_PACKAGE_luci-i18n-xxx-zh-cn=y
 | 限制 | 影响 |
 |---|---|
 | **纯 nftables，无 iptables** | passwall、ssr-plus、mwan3、syncdial 等不适用 |
+| **无 WiFi** | XG-040G-MD 没有无线网卡，只能通过有线 LAN 使用 |
 | **旁路由模式** | 只有把网关指向它的设备，防火墙规则和 DNS 才经过它 |
 | **PON 校准数据不随固件走** | 每次全新刷机都要重新写 |
 
