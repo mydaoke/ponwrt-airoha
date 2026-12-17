@@ -215,6 +215,10 @@ jobs:
           git clone --depth 1 https://github.com/gaobin89/luci-app-timecontrol.git "$tmp/timecontrol"
           rm -rf package/extra/luci-app-timecontrol
           cp -a "$tmp/timecontrol/luci-app-timecontrol" package/extra/luci-app-timecontrol
+          rm -rf package/extra/ghboost package/extra/luci-app-ghboost
+          git clone --depth 1 https://github.com/wzdddyy/luci-app-ghboost.git "$tmp/ghboost"
+          cp -a "$tmp/ghboost/ghboost" package/extra/ghboost
+          cp -a "$tmp/ghboost/luci-app-ghboost" package/extra/luci-app-ghboost
           rm -rf "$tmp"
 
       - name: 叠加 files/ 覆盖层
@@ -450,7 +454,7 @@ jobs:
           - 主题：Argon、Bootstrap、Footstrap、Maofan
           - 软件包页（系统 → 软件包）
           - 时区 Asia/Shanghai、简体中文、国内 NTP
-          - Tailscale NG、上网时间控制、Vlmcsd KMS、网络唤醒、SmartDNS、NATMap、Hqos、RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等
+          - Tailscale NG、上网时间控制、Vlmcsd KMS、网络唤醒、SmartDNS、NATMap、GitHub 加速（ghboost）、Hqos、RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等
 
           ## 说明
 
