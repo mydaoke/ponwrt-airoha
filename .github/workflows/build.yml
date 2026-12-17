@@ -155,6 +155,23 @@ jobs:
           pin pon_drivers "$DRIVERS_SHA"
           pin pon_userspace "$USERSPACE_SHA"
 
+      - name: 准备上游定制包
+        working-directory: openwrt
+        run: |
+          # 上游 scripts/customize.sh 会拉取 Maofan / Footstrap 等第三方包并打补丁。
+          # 本仓库的 PON 用户态使用 naoki66 fork，跳过与其不兼容的 OMCI 补丁。
+          python3 - <<'CUSTOMIZE'
+          import pathlib
+
+          p = pathlib.Path("scripts/customize.sh")
+          s = p.read_text(encoding="utf-8")
+          old = 'if [ -d "./feeds/pon_userspace" ] && [ -f "$TOP_DIR/patches/08-pon-userspace-huawei-omci-me.patch" ]; then'
+          if old in s:
+              p.write_text(s.replace(old, "if false; then", 1), encoding="utf-8")
+              print("已跳过与 naoki66 用户态不兼容的 OMCI 补丁")
+          CUSTOMIZE
+          bash scripts/customize.sh
+
       - name: 叠加 files/ 覆盖层
         run: |
           if [ -d files ]; then
