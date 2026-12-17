@@ -44,6 +44,9 @@ env:
   USERSPACE_REPO: naoki66/OpenWrt_ONU_CONFIG
   USERSPACE_REF: main
   KEEP_RELEASES: "3"
+  CCACHE_COMPILERCHECK: '%compiler% -dumpmachine; %compiler% -dumpversion'
+  CCACHE_MAXSIZE: 2G
+  CCACHE_DIR: ${{ github.workspace }}/.ccache
 
 jobs:
   check:
@@ -235,7 +238,43 @@ jobs:
         working-directory: openwrt
         env:
           TARGET: ${{ matrix.target }}
-        run: bash "$GITHUB_WORKSPACE/scripts/configure.sh" "$TARGET"
+        run: |
+          bash "$GITHUB_WORKSPACE/scripts/configure.sh" "$TARGET"
+          sed -i '/^CONFIG_DEVEL=/d; /^CONFIG_CCACHE=/d' .config
+          printf 'CONFIG_DEVEL=y\nCONFIG_CCACHE=y\n' >> .config
+          make defconfig
+          grep -q '^CONFIG_CCACHE=y$' .config || {
+            echo "CONFIG_CCACHE 未启用"; exit 1; }
+
+      - name: 计算构建缓存键
+        id: build-cache
+        run: |
+          echo "key=openwrt-build-${{ matrix.target }}-${{ needs.check.outputs.tag }}-${{ hashFiles('configs/**', 'scripts/**', 'files/**', '.github/workflows/build.yml') }}" >> "$GITHUB_OUTPUT"
+
+      - name: 恢复构建缓存
+        id: build-cache-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .ccache
+            openwrt/staging_dir/host*
+            openwrt/staging_dir/tool*
+          key: ${{ steps.build-cache.outputs.key }}
+          restore-keys: |
+            openwrt-build-${{ matrix.target }}-
+
+      - name: 准备恢复的构建缓存
+        if: steps.build-cache-restore.outputs.cache-matched-key != ''
+        working-directory: openwrt
+        run: |
+          if [ -d staging_dir ]; then
+            find ./staging_dir -type d -name "stamp" -not -path "*target*" | while read -r DIR; do
+              find "$DIR" -type f -exec touch {} + 2>/dev/null || true
+            done
+          fi
+          mkdir -p tmp
+          echo "1" > tmp/.build
+          echo "已恢复缓存: ${{ steps.build-cache-restore.outputs.cache-matched-key }}"
 
       - name: 缓存下载目录
         uses: actions/cache@v4
@@ -252,10 +291,24 @@ jobs:
       - name: 编译
         working-directory: openwrt
         run: |
-          if ! make -j"$(nproc)"; then
-            echo "::warning::并行编译失败，改用单线程 V=s 重试（日志更完整）"
-            make -j1 V=s
-          fi
+          [ -x staging_dir/host/bin/ccache ] && staging_dir/host/bin/ccache -z || true
+          make -j"$(nproc)"
+
+      - name: 保存构建缓存
+        if: success() && steps.build-cache-restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .ccache
+            openwrt/staging_dir/host*
+            openwrt/staging_dir/tool*
+          key: ${{ steps.build-cache.outputs.key }}
+
+      - name: 查看编译缓存统计
+        if: always()
+        working-directory: openwrt
+        run: |
+          [ -x staging_dir/host/bin/ccache ] && staging_dir/host/bin/ccache -s || true
 
       - name: 收集产物
         env:
