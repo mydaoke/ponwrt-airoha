@@ -1,6 +1,6 @@
 # PonWrt 自动构建（Airoha AN7581 / AN7583）
 
-Airoha **AN7581 / AN7583** 平台光猫（Nokia XG-040G-MD、XG-040G-MF 等）的固件云端编译。
+Airoha **AN7581 / AN7583** 平台光猫（Nokia XG-040G-MD、XG-040G-MF 等）的固件云端编译，基于 [wuziwei/ponwrt-AN7581](https://github.com/wuziwei/ponwrt-AN7581) 源码。
 
 - 仓库里**没有源码树**，只有工作流、配置和脚本，全部公开可查
 - 只有一条流水线：**PonWrt 云编译**（出 `.itb`）
@@ -53,7 +53,7 @@ https://github.com/mydaoke/ponwrt-airoha/releases
 configs/
   devices/an7581.config   AN7581 要编哪 12 台
   devices/an7583.config   AN7583 要编哪 2 台
-  custom.config           精简版覆盖层（ONU 菜单、主题、软件包页、时区）
+  custom.config           覆盖层（ONU 菜单、主题、软件包页、时区）
 scripts/
   check-upstream.sh      三个上游提交 → 发布标签
   configure.sh           合并配置（上游基线 + 设备范围 + 自定义）
@@ -73,7 +73,7 @@ docs/                    固件、包清单、声明
 
 | 上游 | 用途 |
 |---|---|
-| [pbs05/ponwrt](https://github.com/pbs05/ponwrt) | 固件源码（GPL-2.0） |
+| [wuziwei/ponwrt-AN7581](https://github.com/wuziwei/ponwrt-AN7581) | 固件源码（ImmortalWrt 衍生，GPL-2.0） |
 | [pbs05/openwrt-pon-drivers](https://github.com/pbs05/openwrt-pon-drivers) | PON 驱动 |
 | [naoki66/OpenWrt_ONU_CONFIG](https://github.com/naoki66/OpenWrt_ONU_CONFIG) | PON 用户态 + ONU 菜单 |
 
