@@ -26,8 +26,7 @@
 
 其余是上游带出的基础库、内核模块、WiFi 与 PON 驱动等，不在这里逐一列出。
 
-> `configs` 里能看到 `passwall`、`rclone` 的 `INCLUDE_*` 选项，但主包没有选中；
-> `msd_lite` 在 `release.config` 里已关闭；Honk 相关包已关闭，因此都不会预装。
+> `passwall`、`rclone` 相关配置已全部关闭；`msd_lite`、Honk 相关包也已关闭，因此都不会预装。
 
 ## 二、想加包？改 `configs/custom.config`
 
