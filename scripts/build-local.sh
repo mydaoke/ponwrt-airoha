@@ -30,6 +30,27 @@ echo "==> 更新并安装 feeds"
 ./scripts/feeds install -a
 
 echo "==> 准备上游定制包"
+python3 - <<'PY'
+import pathlib
+
+p = pathlib.Path("scripts/customize.sh")
+s = p.read_text(encoding="utf-8")
+for patch in (
+    "05-pon-drivers-xgpon-rx-mbi-recovery.patch",
+    "07-pon-userspace-ctc-preserve-all-vlans.patch",
+    "08-pon-userspace-huawei-omci-me.patch",
+    "04-luci-flash-wait-offline-before-reconnect.patch",
+):
+    needle = f'&& git apply "$TOP_DIR/patches/{patch}")'
+    repl = f'&& git apply "$TOP_DIR/patches/{patch}") || true'
+    if needle in s and repl not in s:
+        s = s.replace(needle, repl)
+old_check = 'if ! grep -q "xgpon_rx_overrun_recovery" "./feeds/pon_drivers/airoha-xpon/src/airoha-xpon-xgpon.c" 2>/dev/null; then'
+new_check = 'if ! grep -qs "xgpon_rx_overrun_recovery" "./feeds/pon_drivers/airoha-xpon/src/airoha-xpon-xgpon.c" "./feeds/pon_drivers/airoha-xpon/src/xpon_mac/xgpon.c" 2>/dev/null; then'
+s = s.replace(old_check, new_check)
+p.write_text(s, encoding="utf-8")
+print("已为上游 PON/LuCI 补丁加入失败容错")
+PY
 bash scripts/customize.sh
 
 echo "==> 移除 Honk 加速配置"
