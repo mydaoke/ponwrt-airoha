@@ -14,7 +14,7 @@
 # 注意：标签只由三个上游提交的哈希生成。
 set -euo pipefail
 
-PONWRT_REPO="${PONWRT_REPO:-wuziwei/ponwrt-AN7581}"
+PONWRT_REPO="${PONWRT_REPO:-pbs05/ponwrt}"
 PONWRT_REF="${PONWRT_REF:-master}"
 DRIVERS_REPO="${DRIVERS_REPO:-pbs05/openwrt-pon-drivers}"
 DRIVERS_REF="${DRIVERS_REF:-main}"

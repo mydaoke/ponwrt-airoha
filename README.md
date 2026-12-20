@@ -1,7 +1,7 @@
 # PonWrt 自动构建（Nokia XG-040G-MD）
 
 Nokia **XG-040G-MD**（Airoha AN7581）光猫的固件云端编译，基于
-[wuziwei/ponwrt-AN7581](https://github.com/wuziwei/ponwrt-AN7581) 源码。
+[pbs05/ponwrt](https://github.com/pbs05/ponwrt) 源码。
 
 - 仓库里**没有源码树**，只有工作流、配置和脚本，全部公开可查
 - 只有一条流水线：**PonWrt 云编译**（产出 `.itb`）
@@ -80,7 +80,7 @@ docs/                    固件、软件包、声明文档
 
 | 上游 | 用途 |
 |---|---|
-| [wuziwei/ponwrt-AN7581](https://github.com/wuziwei/ponwrt-AN7581) | 固件源码（ImmortalWrt 衍生，GPL-2.0） |
+| [pbs05/ponwrt](https://github.com/pbs05/ponwrt) | 固件源码（ImmortalWrt 衍生，GPL-2.0） |
 | [pbs05/openwrt-pon-drivers](https://github.com/pbs05/openwrt-pon-drivers) | PON 驱动 |
 | [pbs05/openwrt-pon-userspace](https://github.com/pbs05/openwrt-pon-userspace) | PON 用户态（固件默认，含 PON 菜单） |
 

@@ -18,8 +18,8 @@ esac
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 
 if [ ! -d "$SRC/.git" ]; then
-  echo "==> 克隆 wuziwei/ponwrt-AN7581 到 $SRC"
-  git clone --filter=blob:none https://github.com/wuziwei/ponwrt-AN7581.git "$SRC"
+  echo "==> 克隆 pbs05/ponwrt 到 $SRC"
+  git clone --filter=blob:none https://github.com/pbs05/ponwrt.git "$SRC"
 fi
 
 cd "$SRC"
@@ -28,30 +28,6 @@ echo "==> 当前上游提交：$(git log -1 --format='%h %ci %s')"
 echo "==> 更新并安装 feeds"
 ./scripts/feeds update -a
 ./scripts/feeds install -a
-
-echo "==> 准备上游定制包"
-python3 - <<'PY'
-import pathlib
-
-p = pathlib.Path("scripts/customize.sh")
-s = p.read_text(encoding="utf-8")
-for patch in (
-    "05-pon-drivers-xgpon-rx-mbi-recovery.patch",
-    "07-pon-userspace-ctc-preserve-all-vlans.patch",
-    "08-pon-userspace-huawei-omci-me.patch",
-    "04-luci-flash-wait-offline-before-reconnect.patch",
-):
-    needle = f'&& git apply "$TOP_DIR/patches/{patch}")'
-    repl = f'&& git apply "$TOP_DIR/patches/{patch}") || true'
-    if needle in s and repl not in s:
-        s = s.replace(needle, repl)
-old_check = 'if ! grep -q "xgpon_rx_overrun_recovery" "./feeds/pon_drivers/airoha-xpon/src/airoha-xpon-xgpon.c" 2>/dev/null; then'
-new_check = 'if ! grep -qs "xgpon_rx_overrun_recovery" "./feeds/pon_drivers/airoha-xpon/src/airoha-xpon-xgpon.c" "./feeds/pon_drivers/airoha-xpon/src/xpon_mac/xgpon.c" 2>/dev/null; then'
-s = s.replace(old_check, new_check)
-p.write_text(s, encoding="utf-8")
-print("已为上游 PON/LuCI 补丁加入失败容错")
-PY
-bash scripts/customize.sh
 
 echo "==> 移除 Honk 加速配置"
 python3 - <<'PY'
@@ -105,6 +81,9 @@ rm -rf package/extra/ghboost package/extra/luci-app-ghboost
 git clone --depth 1 https://github.com/wzdddyy/luci-app-ghboost.git "$tmp/ghboost"
 cp -a "$tmp/ghboost/ghboost" package/extra/ghboost
 cp -a "$tmp/ghboost/luci-app-ghboost" package/extra/luci-app-ghboost
+rm -rf package/extra/luci-app-airoha-npu
+git clone --depth 1 https://github.com/rchen14b/luci-app-airoha-npu.git "$tmp/npu"
+cp -a "$tmp/npu" package/extra/luci-app-airoha-npu
 rm -rf "$tmp"
 
 echo "==> 修复上网时间控制 Hosts 接口兼容"

@@ -7,7 +7,7 @@
 
 预装配置由两部分合并：
 
-- 上游 [wuziwei/ponwrt-AN7581](https://github.com/wuziwei/ponwrt-AN7581) 的
+- 上游 [pbs05/ponwrt](https://github.com/pbs05/ponwrt) 的
   `configs/an7581.config` + `configs/release.config`
 - 本仓库的 `configs/custom.config`（叠加 / 覆盖少量项）
 

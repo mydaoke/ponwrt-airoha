@@ -24,7 +24,7 @@
 本项目遵循上游许可证分发：
 
 - 固件源码基于 **GPL-2.0**，对应源码可从
-  [wuziwei/ponwrt-AN7581](https://github.com/wuziwei/ponwrt-AN7581) 获取
+  [pbs05/ponwrt](https://github.com/pbs05/ponwrt) 获取
 - 本项目的构建配置、工作流与脚本在
   [ponwrt-airoha](https://github.com/mydaoke/ponwrt-airoha) 公开
 - 固件源码及其中使用的第三方组件遵循其各自许可证，源码可从对应上游仓库获取

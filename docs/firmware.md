@@ -4,7 +4,7 @@
 
 ## 一、这是什么
 
-- 上游：[wuziwei/ponwrt-AN7581](https://github.com/wuziwei/ponwrt-AN7581)，每次构建锁定到具体提交
+- 上游：[pbs05/ponwrt](https://github.com/pbs05/ponwrt)，每次构建锁定到具体提交
 - 只编译 **Nokia XG-040G-MD**（`nokia_xg-040g-md-ubi`）
 - 预装软件由上游 `configs/an7581.config`、`configs/release.config` 和本仓库
   `configs/custom.config` 合并决定，主要包括固件默认 PON 菜单、Argon 默认主题、Tailscale NG、

@@ -125,7 +125,7 @@ def ensure_repo(tok: str, repo: str) -> None:
     call(tok, "POST", f"{API}/user/repos", {
         "name": name,
         "description": "PonWrt Nokia XG-040G-MD 固件云编译",
-        "homepage": "https://github.com/wuziwei/ponwrt-AN7581",
+        "homepage": "https://github.com/pbs05/ponwrt",
         "private": False,
         "auto_init": False,
         "has_issues": True,

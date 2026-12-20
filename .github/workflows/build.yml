@@ -34,7 +34,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PONWRT_REPO: wuziwei/ponwrt-AN7581
+  PONWRT_REPO: pbs05/ponwrt
   PONWRT_REF: master
   DRIVERS_REPO: pbs05/openwrt-pon-drivers
   DRIVERS_REF: main
@@ -142,33 +142,6 @@ jobs:
           pin pon_drivers "$DRIVERS_SHA"
           pin pon_userspace "$USERSPACE_SHA"
 
-      - name: 准备上游定制包
-        working-directory: openwrt
-        run: |
-          # 上游 PON 驱动更新后，部分旧补丁可能不再适用；失败时继续并保留其他集成步骤
-          python3 - <<'PY'
-          import pathlib
-
-          p = pathlib.Path("scripts/customize.sh")
-          s = p.read_text(encoding="utf-8")
-          for patch in (
-              "05-pon-drivers-xgpon-rx-mbi-recovery.patch",
-              "07-pon-userspace-ctc-preserve-all-vlans.patch",
-              "08-pon-userspace-huawei-omci-me.patch",
-              "04-luci-flash-wait-offline-before-reconnect.patch",
-          ):
-              needle = f'&& git apply "$TOP_DIR/patches/{patch}")'
-              repl = f'&& git apply "$TOP_DIR/patches/{patch}") || true'
-              if needle in s and repl not in s:
-                  s = s.replace(needle, repl)
-          old_check = 'if ! grep -q "xgpon_rx_overrun_recovery" "./feeds/pon_drivers/airoha-xpon/src/airoha-xpon-xgpon.c" 2>/dev/null; then'
-          new_check = 'if ! grep -qs "xgpon_rx_overrun_recovery" "./feeds/pon_drivers/airoha-xpon/src/airoha-xpon-xgpon.c" "./feeds/pon_drivers/airoha-xpon/src/xpon_mac/xgpon.c" 2>/dev/null; then'
-          s = s.replace(old_check, new_check)
-          p.write_text(s, encoding="utf-8")
-          print("已为上游 PON/LuCI 补丁加入失败容错")
-          PY
-          bash scripts/customize.sh
-
       - name: 移除 Honk 加速配置与多余主题文件
         working-directory: openwrt
         run: |
@@ -190,7 +163,7 @@ jobs:
               print("已移除 99-custom-settings 中的 Honk 防火墙门控")
           pathlib.Path("files/usr/libexec/honk-ppe-gate.sh").unlink(missing_ok=True)
           PY
-          # 上游 customize.sh 仍会拉取已禁用的主题和 Honk 文件，先清掉避免进入 rootfs
+          # 清理可能残留的已禁用主题和 Honk 文件，避免进入 rootfs
           rm -rf package/luci-theme-maofan package/luci-app-maofan package/maofan-data package/maofan-stun                  package/luci-theme-footstrap package/luci-theme-vantage package/luci-app-vantage                  files/etc/config/vantage files/etc/config/vantage_theme                  files/usr/lib/lua/luci/i18n/vantage-theme.zh-cn.lmo files/usr/lib/lua/luci/i18n/vantage.zh-cn.lmo                  files/usr/share/luci/menu.d/luci-app-vantage.json                  files/usr/share/rpcd/acl.d/luci-app-vantage.json files/usr/share/rpcd/acl.d/luci-theme-vantage.json                  files/usr/share/rpcd/ucode/luci.vantage                  files/usr/share/ucode/luci/template/themes/vantage                  files/www/luci-static/resources/menu-vantage.js                  files/www/luci-static/resources/vantage-theme files/www/luci-static/resources/vantage                  files/www/luci-static/resources/view/vantage files/www/luci-static/vantage                  files/usr/bin/sb-honk
 
       - name: 移除 WiFi 相关文件（XG-040G-MD 无 WiFi）
@@ -217,6 +190,9 @@ jobs:
           git clone --depth 1 https://github.com/wzdddyy/luci-app-ghboost.git "$tmp/ghboost"
           cp -a "$tmp/ghboost/ghboost" package/extra/ghboost
           cp -a "$tmp/ghboost/luci-app-ghboost" package/extra/luci-app-ghboost
+          rm -rf package/extra/luci-app-airoha-npu
+          git clone --depth 1 https://github.com/rchen14b/luci-app-airoha-npu.git "$tmp/npu"
+          cp -a "$tmp/npu" package/extra/luci-app-airoha-npu
           rm -rf "$tmp"
 
       - name: 修复上网时间控制 Hosts 接口兼容
