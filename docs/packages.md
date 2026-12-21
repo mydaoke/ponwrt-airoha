@@ -27,6 +27,16 @@
 | 内核 eBPF / BTF | `CONFIG_KERNEL_DEBUG_INFO_BTF`、`BPF_EVENTS`、`BPF_STREAM_PARSER`、`bpftool-minimal`、`kmod-sched-core`、`kmod-sched-bpf` | eBPF 与 BTF 支持 |
 | 基础架构 | `luci-app-package-manager` + 中文、`zoneinfo-asia`、`dnsmasq-full`、`firewall4`、`uhttpd`、`dropbear`、`odhcpd`、SSL、`iwinfo` | LuCI、软件包管理、DNS、防火墙、基础网络 |
 | 常用底层模块 | crypto 模块、`kmod-veth`、`kmod-dummy`、`kmod-nft-queue`、`kmod-nfnetlink-queue`、`kmod-mtd-rw` 等 | 后续安装软件所需的常用内核能力 |
+| Tailscale NG | `tailscale`、`luci-app-tailscale-ng` + 中文 | Tailscale 组网与 LuCI 管理 |
+| 上网时间控制 | `luci-app-timecontrol` | 上网时间 / 黑白名单控制 |
+| KMS 服务器 | `vlmcsd`、`luci-app-vlmcsd` + 中文 | KMS 激活服务（菜单名：KMS 服务器） |
+| 网络唤醒 | `etherwake`、`luci-app-wol` + 中文 | Wake-on-LAN |
+| SmartDNS | `smartdns`、`luci-app-smartdns` + 中文 | DNS 分流与缓存 |
+| NATMap | `natmap`、`luci-app-natmap` + 中文 | NAT 端口映射 |
+| GitHub 加速 | `ghboost`、`luci-app-ghboost` + Lua 兼容依赖 | 黑猫加速（默认未启用，需安装页面生成的 CA 证书） |
+| RTP2HTTPD | `rtp2httpd`、`luci-app-rtp2httpd` + 中文 | IPTV 组播/RTSP 转 HTTP |
+| Ttyd | `ttyd`、`luci-app-ttyd` + 中文 | Web 终端 |
+| DDNS | `ddns-scripts`、`ddns-scripts-cloudflare`、`luci-app-ddns` + 中文 | 动态 DNS |
 
 上游默认配置里的其它基础库、内核模块和设备固件也会保留。
 
@@ -40,15 +50,17 @@
 | ONU 菜单 | [naoki66/OpenWrt_ONU_CONFIG](https://github.com/naoki66/OpenWrt_ONU_CONFIG) |
 | Argon 主题 | [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon) |
 | NPU 状态页 | [rchen14b/luci-app-airoha-npu](https://github.com/rchen14b/luci-app-airoha-npu) |
+| Tailscale NG | [vad-b/luci-app-tailscale-ng](https://github.com/vad-b/luci-app-tailscale-ng) |
+| 上网时间控制 | [gaobin89/luci-app-timecontrol](https://github.com/gaobin89/luci-app-timecontrol) |
+| GitHub 加速 | [wzdddyy/luci-app-ghboost](https://github.com/wzdddyy/luci-app-ghboost) |
+| RTP2HTTPD | [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd) |
 | 其它基础包 | ImmortalWrt / OpenWrt feeds |
 
 ## 三、不预装的第三方软件
 
 以下软件不再随固件预装，需要时自行安装或改配置后重新编译：
 
-- Tailscale NG、上网时间控制、KMS 服务器（Vlmcsd）、网络唤醒
-- SmartDNS、NATMap、GitHub 加速（ghboost）、Hqos、RTP2HTTPD、Ttyd
-- DDNS、Diskman、CPU 频率、zram、htop、coremark 等
+- Hqos、Diskman、CPU 频率、zram、htop、coremark 等
 - Maofan、Footstrap、Vantage 等主题及其配套包
 - Passwall、Rclone、UPnP 等额外应用
 

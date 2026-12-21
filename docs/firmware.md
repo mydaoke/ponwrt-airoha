@@ -8,8 +8,9 @@
 - 只编译 **Nokia XG-040G-MD**（`nokia_xg-040g-md-ubi`）
 - 预装软件由上游 `configs/an7581.config`、`configs/release.config` 和本仓库
   `configs/custom.config` 合并决定，主要包括 PON/ONU 管理菜单、Airoha NPU 状态页、Argon 默认主题、
-  USB 3.0/2.0 与存储、内核 eBPF/BTF、后续安装软件所需常用底层模块；不预装多余第三方软件，
-  完整列表见 [packages.md](packages.md)
+  USB 3.0/2.0 与存储、内核 eBPF/BTF、Tailscale NG、上网时间控制、KMS 服务器、网络唤醒、
+  SmartDNS、NATMap、ghboost、RTP2HTTPD、Ttyd、DDNS 以及常用底层模块；完整列表见
+  [packages.md](packages.md)
 - 每次构建使用 GitHub Actions 缓存（ccache、host / toolchain、下载目录），后续编译更快
 
 ## 二、支持设备
@@ -91,10 +92,15 @@ Release 只保留最近 3 个版本。
 | USB 3.0 / 2.0 与存储 | `kmod-usb2` / `kmod-usb3`、`kmod-usb-storage*`、`kmod-usb-xhci-*`、`kmod-fs-ext4` / `exfat` / `ntfs3` / `vfat`、`usbutils`、`e2fsprogs` |
 | 内核 eBPF / BTF | 开启 `DEBUG_INFO_BTF`、`BPF_EVENTS`、`BPF_STREAM_PARSER`；`bpftool-minimal`、`kmod-sched-core` / `kmod-sched-bpf` |
 | 基础架构 / 常用底层 | `luci-app-package-manager` + 中文、`zoneinfo-asia`、`dnsmasq-full`、`firewall4`、`uhttpd`、`dropbear`、SSL、`iwinfo`、常用 crypto/USB/网络模块 |
+| 组网 / 控制 | `tailscale`、`luci-app-tailscale-ng` + 中文、`luci-app-timecontrol` |
+| KMS 服务器 / 网络唤醒 | `vlmcsd`、`luci-app-vlmcsd` + 中文、`etherwake`、`luci-app-wol` + 中文 |
+| DNS / NAT | `smartdns`、`luci-app-smartdns` + 中文、`natmap`、`luci-app-natmap` + 中文 |
+| GitHub 加速 | `ghboost`、`luci-app-ghboost`（默认未启用，需安装 CA 证书） |
+| IPTV / 终端 / 动态 DNS | `rtp2httpd`、`luci-app-rtp2httpd` + 中文、`ttyd`、`luci-app-ttyd` + 中文、`ddns-scripts`、`ddns-scripts-cloudflare`、`luci-app-ddns` + 中文 |
 
 其余是上游带出的基础组件（内核、`base-files`、`dnsmasq`、`firewall4`、`odhcpd`、
-PON 驱动等）。不再预装 Tailscale NG、上网时间控制、KMS、网络唤醒、SmartDNS、NATMap、ghboost、
-Hqos、RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等额外第三方软件。完整说明见 [packages.md](packages.md)。
+PON 驱动等）。除上述指定组件外，不再预装 Hqos、Diskman、CPU 频率、zram、htop、coremark 等
+其它额外第三方软件。完整说明见 [packages.md](packages.md)。
 
 ## 十、添加额外功能
 

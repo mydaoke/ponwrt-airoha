@@ -94,7 +94,43 @@ cp -f "$tmp/onu/luci-app-onu/root/usr/libexec/airoha-pon-data" \
       feeds/pon_userspace/luci-app-pon/root/usr/libexec/airoha-pon-data
 cp -f "$tmp/onu/luci-app-onu/root/usr/libexec/pon-board-identity" \
       feeds/pon_userspace/luci-app-pon/root/usr/libexec/pon-board-identity
+# Tailscale NG
+rm -rf package/extra/luci-app-tailscale-ng
+git clone --depth 1 https://github.com/vad-b/luci-app-tailscale-ng.git package/extra/luci-app-tailscale-ng
+# 上网时间控制
+rm -rf package/extra/luci-app-timecontrol
+git clone --depth 1 https://github.com/gaobin89/luci-app-timecontrol.git "$tmp/timecontrol"
+cp -a "$tmp/timecontrol/luci-app-timecontrol" package/extra/luci-app-timecontrol
+# GitHub 加速 ghboost
+rm -rf package/extra/ghboost package/extra/luci-app-ghboost
+git clone --depth 1 https://github.com/wzdddyy/luci-app-ghboost.git "$tmp/ghboost"
+cp -a "$tmp/ghboost/ghboost" package/extra/ghboost
+cp -a "$tmp/ghboost/luci-app-ghboost" package/extra/luci-app-ghboost
+# stackia/rtp2httpd
+rm -rf package/extra/rtp2httpd package/extra/luci-app-rtp2httpd
+git clone --depth 1 https://github.com/stackia/rtp2httpd.git "$tmp/rtp2httpd"
+mkdir -p package/extra/rtp2httpd package/extra/luci-app-rtp2httpd
+cp -a "$tmp/rtp2httpd/openwrt-support/rtp2httpd/." package/extra/rtp2httpd/
+cp "$tmp/rtp2httpd/openwrt-support/rtp2httpd/Makefile.versioned" package/extra/rtp2httpd/Makefile
+cp -a "$tmp/rtp2httpd/openwrt-support/luci-app-rtp2httpd/." package/extra/luci-app-rtp2httpd/
+cp "$tmp/rtp2httpd/openwrt-support/luci-app-rtp2httpd/Makefile.versioned" package/extra/luci-app-rtp2httpd/Makefile
+rm -rf package/feeds/packages/rtp2httpd package/feeds/luci/luci-app-rtp2httpd
+
 rm -rf "$tmp"
+
+echo "==> 修复上网时间控制 Hosts 接口兼容"
+python3 - <<'PY'
+import pathlib, re
+p = pathlib.Path("package/extra/luci-app-timecontrol/htdocs/luci-static/resources/view/timecontrol/rules.js")
+if p.exists():
+    s = p.read_text(encoding="utf-8")
+    if "'require network';" not in s:
+        s = s.replace("'require rpc';\n", "'require rpc';\n'require network';\n", 1)
+    s = s.replace("this.callHostHints(),", "network.getHostHints(),")
+    s = re.sub(r"\n\s*callHostHints:\s*rpc\.declare\(\{.*?\}\),\n", "\n", s, count=1, flags=re.S)
+    p.write_text(s, encoding="utf-8")
+    print("已修复 luci-app-timecontrol 的 getHostHints 调用")
+PY
 
 echo "==> 叠加 files/ 覆盖层"
 mkdir -p files

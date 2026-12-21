@@ -60,7 +60,7 @@ Release 只保留最近 3 个版本。
   build.yml              固件构建：检查上游 → 编译 → 发布 Release
 configs/
   devices/an7581.config  设备范围：只保留 Nokia XG-040G-MD
-  custom.config          自定义覆盖层（PON/ONU 菜单、Argon、USB、eBPF/BTF、底层模块等）
+  custom.config          自定义覆盖层（菜单、Argon、USB、eBPF/BTF、常用应用、底层模块等）
 scripts/
   check-upstream.sh      三个上游提交 → 发布标签
   configure.sh           合并配置（上游基线 + 设备范围 + 自定义）
@@ -86,9 +86,14 @@ docs/                    固件、软件包、声明文档
 | [naoki66/OpenWrt_ONU_CONFIG](https://github.com/naoki66/OpenWrt_ONU_CONFIG) | ONU 管理菜单（`luci-app-onu`） |
 | [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon) | Argon 主题（默认主题） |
 | [rchen14b/luci-app-airoha-npu](https://github.com/rchen14b/luci-app-airoha-npu) | Airoha NPU/PPE 状态页 |
+| [vad-b/luci-app-tailscale-ng](https://github.com/vad-b/luci-app-tailscale-ng) | Tailscale NG 管理页面 |
+| [gaobin89/luci-app-timecontrol](https://github.com/gaobin89/luci-app-timecontrol) | 上网时间控制 |
+| [wzdddyy/luci-app-ghboost](https://github.com/wzdddyy/luci-app-ghboost) | GitHub 加速（ghboost） |
+| [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd) | RTP2HTTPD 与 LuCI 支持 |
 
 每次构建会锁定固件、PON 驱动、PON 用户态三个上游仓库的具体提交，发布标签由这三个提交哈希计算得出；
-ONU 菜单、Argon 主题和 NPU 状态页在构建时从各自上游仓库拉取。
+ONU 菜单、Argon 主题、NPU 状态页、Tailscale NG、上网时间控制、ghboost、rtp2httpd 在构建时
+从各自上游仓库拉取。
 
 ## 文档
 
