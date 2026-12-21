@@ -16,7 +16,6 @@ case "$TARGET" in
 esac
 
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-USERSPACE_REPO="${USERSPACE_REPO:-naoki66/OpenWrt_ONU_CONFIG}"
 
 if [ ! -d "$SRC/.git" ]; then
   echo "==> 克隆 pbs05/ponwrt 到 $SRC"
@@ -25,10 +24,6 @@ fi
 
 cd "$SRC"
 echo "==> 当前上游提交：$(git log -1 --format='%h %ci %s')"
-
-echo "==> 切换 PON 用户态 feed"
-sed -i "s|https://github.com/pbs05/openwrt-pon-userspace.git|https://github.com/${USERSPACE_REPO}.git|" feeds.conf.default
-grep pon_userspace feeds.conf.default
 
 echo "==> 更新并安装 feeds"
 ./scripts/feeds update -a
@@ -74,58 +69,32 @@ rm -f files/etc/init.d/mt7916-an-eeprom \
       files/etc/hotplug.d/net/99-mt7916-cpu-affinity \
       files/usr/libexec/mt7916-cpu-affinity.sh
 
-echo "==> 拉取第三方插件"
+echo "==> 拉取保留的第三方组件"
 mkdir -p package/extra
-rm -rf package/extra/luci-app-tailscale-ng
-git clone --depth 1 https://github.com/vad-b/luci-app-tailscale-ng.git package/extra/luci-app-tailscale-ng
 tmp=$(mktemp -d)
-git clone --depth 1 https://github.com/gaobin89/luci-app-timecontrol.git "$tmp/timecontrol"
-rm -rf package/extra/luci-app-timecontrol
-cp -a "$tmp/timecontrol/luci-app-timecontrol" package/extra/luci-app-timecontrol
-rm -rf package/extra/ghboost package/extra/luci-app-ghboost
-git clone --depth 1 https://github.com/wzdddyy/luci-app-ghboost.git "$tmp/ghboost"
-cp -a "$tmp/ghboost/ghboost" package/extra/ghboost
-cp -a "$tmp/ghboost/luci-app-ghboost" package/extra/luci-app-ghboost
+# Airoha NPU / PPE 状态页
 rm -rf package/extra/luci-app-airoha-npu
 git clone --depth 1 https://github.com/rchen14b/luci-app-airoha-npu.git "$tmp/npu"
 cp -a "$tmp/npu" package/extra/luci-app-airoha-npu
-rm -rf package/extra/rtp2httpd package/extra/luci-app-rtp2httpd
-git clone --depth 1 https://github.com/stackia/rtp2httpd.git "$tmp/rtp2httpd"
-mkdir -p package/extra/rtp2httpd package/extra/luci-app-rtp2httpd
-cp -a "$tmp/rtp2httpd/openwrt-support/rtp2httpd/." package/extra/rtp2httpd/
-cp "$tmp/rtp2httpd/openwrt-support/rtp2httpd/Makefile.versioned" package/extra/rtp2httpd/Makefile
-cp -a "$tmp/rtp2httpd/openwrt-support/luci-app-rtp2httpd/." package/extra/luci-app-rtp2httpd/
-cp "$tmp/rtp2httpd/openwrt-support/luci-app-rtp2httpd/Makefile.versioned" package/extra/luci-app-rtp2httpd/Makefile
-rm -rf package/feeds/packages/rtp2httpd package/feeds/luci/luci-app-rtp2httpd
+# jerrykuku/luci-theme-argon
 rm -rf package/extra/luci-theme-argon
 git clone --depth 1 https://github.com/jerrykuku/luci-theme-argon.git "$tmp/argon"
 mkdir -p package/extra/luci-theme-argon
 cp -a "$tmp/argon/." package/extra/luci-theme-argon/
 rm -rf package/extra/luci-theme-argon/.git package/extra/luci-theme-argon/compat package/feeds/luci/luci-theme-argon
+# naoki66 ONU 菜单：只取 LuCI 前端，后端继续用 pbs05 用户态
+rm -rf package/extra/luci-app-onu
+git clone --depth 1 https://github.com/naoki66/OpenWrt_ONU_CONFIG.git "$tmp/onu"
+mkdir -p package/extra/luci-app-onu
+cp -a "$tmp/onu/luci-app-onu/." package/extra/luci-app-onu/
+rm -rf package/extra/luci-app-onu/.git package/extra/luci-app-onu/src
+rm -f package/extra/luci-app-onu/root/usr/libexec/airoha-pon-data \
+      package/extra/luci-app-onu/root/usr/libexec/pon-board-identity
+cp -f "$tmp/onu/luci-app-onu/root/usr/libexec/airoha-pon-data" \
+      feeds/pon_userspace/luci-app-pon/root/usr/libexec/airoha-pon-data
+cp -f "$tmp/onu/luci-app-onu/root/usr/libexec/pon-board-identity" \
+      feeds/pon_userspace/luci-app-pon/root/usr/libexec/pon-board-identity
 rm -rf "$tmp"
-
-echo "==> 修复上网时间控制 Hosts 接口兼容"
-python3 - <<'PY'
-import pathlib
-
-p = pathlib.Path("package/extra/luci-app-timecontrol/htdocs/luci-static/resources/view/timecontrol/rules.js")
-if p.exists():
-    s = p.read_text(encoding="utf-8")
-    if "'require network';" not in s:
-        s = s.replace("'require rpc';\n", "'require rpc';\n'require network';\n", 1)
-    old = """	callHostHints: rpc.declare({
-    		object: 'luci-rpc',
-    		method: 'getHostHints',
-    		expect: { '': {} }
-    	}),
-
-    """
-    if old in s:
-        s = s.replace(old, "", 1)
-    s = s.replace("\t\t\tthis.callHostHints(),\n", "\t\t\tnetwork.getHostHints(),\n", 1)
-    p.write_text(s, encoding="utf-8")
-    print("已修复 luci-app-timecontrol 的 getHostHints 调用")
-PY
 
 echo "==> 叠加 files/ 覆盖层"
 mkdir -p files

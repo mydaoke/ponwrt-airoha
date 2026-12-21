@@ -38,8 +38,8 @@ env:
   PONWRT_REF: master
   DRIVERS_REPO: pbs05/openwrt-pon-drivers
   DRIVERS_REF: main
-  # 使用 naoki66 的 PON 用户态与 ONU 管理菜单
-  USERSPACE_REPO: naoki66/OpenWrt_ONU_CONFIG
+  # 使用上游 pbs05 PON 用户态；ONU 菜单单独从 naoki66 拉取
+  USERSPACE_REPO: pbs05/openwrt-pon-userspace
   USERSPACE_REF: main
   KEEP_RELEASES: "3"
   CCACHE_COMPILERCHECK: '%compiler% -dumpmachine; %compiler% -dumpversion'
@@ -116,13 +116,6 @@ jobs:
           test "$(git rev-parse HEAD)" = "$SHA"
           git log -1 --format='%H %ci %s'
 
-      - name: 切换 PON 用户态 feed
-        working-directory: openwrt
-        run: |
-          sed -i "s|https://github.com/pbs05/openwrt-pon-userspace.git|https://github.com/${USERSPACE_REPO}.git|" feeds.conf.default
-          grep -q "pon_userspace .*https://github.com/${USERSPACE_REPO}.git" feeds.conf.default
-          grep pon_userspace feeds.conf.default
-
       - name: 更新并安装 feeds
         working-directory: openwrt
         run: |
@@ -182,67 +175,37 @@ jobs:
                 files/etc/hotplug.d/net/99-mt7916-cpu-affinity \
                 files/usr/libexec/mt7916-cpu-affinity.sh
 
-      - name: 拉取第三方插件
+      - name: 拉取保留的第三方组件
         working-directory: openwrt
         run: |
           set -euo pipefail
           mkdir -p package/extra
-          rm -rf package/extra/luci-app-tailscale-ng
-          git clone --depth 1 https://github.com/vad-b/luci-app-tailscale-ng.git package/extra/luci-app-tailscale-ng
           tmp=$(mktemp -d)
-          git clone --depth 1 https://github.com/gaobin89/luci-app-timecontrol.git "$tmp/timecontrol"
-          rm -rf package/extra/luci-app-timecontrol
-          cp -a "$tmp/timecontrol/luci-app-timecontrol" package/extra/luci-app-timecontrol
-          rm -rf package/extra/ghboost package/extra/luci-app-ghboost
-          git clone --depth 1 https://github.com/wzdddyy/luci-app-ghboost.git "$tmp/ghboost"
-          cp -a "$tmp/ghboost/ghboost" package/extra/ghboost
-          cp -a "$tmp/ghboost/luci-app-ghboost" package/extra/luci-app-ghboost
+
+          # Airoha NPU / PPE 状态页
           rm -rf package/extra/luci-app-airoha-npu
           git clone --depth 1 https://github.com/rchen14b/luci-app-airoha-npu.git "$tmp/npu"
           cp -a "$tmp/npu" package/extra/luci-app-airoha-npu
-
-          # stackia/rtp2httpd：使用仓库自带的 versioned Makefile + 文件
-          rm -rf package/extra/rtp2httpd package/extra/luci-app-rtp2httpd
-          git clone --depth 1 https://github.com/stackia/rtp2httpd.git "$tmp/rtp2httpd"
-          mkdir -p package/extra/rtp2httpd package/extra/luci-app-rtp2httpd
-          cp -a "$tmp/rtp2httpd/openwrt-support/rtp2httpd/." package/extra/rtp2httpd/
-          cp "$tmp/rtp2httpd/openwrt-support/rtp2httpd/Makefile.versioned" package/extra/rtp2httpd/Makefile
-          cp -a "$tmp/rtp2httpd/openwrt-support/luci-app-rtp2httpd/." package/extra/luci-app-rtp2httpd/
-          cp "$tmp/rtp2httpd/openwrt-support/luci-app-rtp2httpd/Makefile.versioned" package/extra/luci-app-rtp2httpd/Makefile
-          rm -rf package/feeds/packages/rtp2httpd package/feeds/luci/luci-app-rtp2httpd
 
           # jerrykuku/luci-theme-argon：直接使用上游仓库
           rm -rf package/extra/luci-theme-argon
           git clone --depth 1 https://github.com/jerrykuku/luci-theme-argon.git "$tmp/argon"
           mkdir -p package/extra/luci-theme-argon
           cp -a "$tmp/argon/." package/extra/luci-theme-argon/
-          rm -rf package/extra/luci-theme-argon/.git package/extra/luci-theme-argon/compat package/feeds/luci/luci-theme-argon
+          rm -rf package/extra/luci-theme-argon/.git package/extra/luci-theme-argon/compat
+          rm -rf package/feeds/luci/luci-theme-argon
+
+          # naoki66 ONU 管理菜单：只取 LuCI 前端，后端继续用 pbs05 用户态
+          rm -rf package/extra/luci-app-onu
+          git clone --depth 1 https://github.com/naoki66/OpenWrt_ONU_CONFIG.git "$tmp/onu"
+          mkdir -p package/extra/luci-app-onu
+          cp -a "$tmp/onu/luci-app-onu/." package/extra/luci-app-onu/
+          rm -rf package/extra/luci-app-onu/.git package/extra/luci-app-onu/src
+          # 两个菜单共用 helper；把带 read 备份命令的版本放进 luci-app-pon，避免文件冲突
+          rm -f package/extra/luci-app-onu/root/usr/libexec/airoha-pon-data                 package/extra/luci-app-onu/root/usr/libexec/pon-board-identity
+          cp -f "$tmp/onu/luci-app-onu/root/usr/libexec/airoha-pon-data"                 feeds/pon_userspace/luci-app-pon/root/usr/libexec/airoha-pon-data
+          cp -f "$tmp/onu/luci-app-onu/root/usr/libexec/pon-board-identity"                 feeds/pon_userspace/luci-app-pon/root/usr/libexec/pon-board-identity
           rm -rf "$tmp"
-
-      - name: 修复上网时间控制 Hosts 接口兼容
-        working-directory: openwrt
-        run: |
-          python3 - <<'PY'
-          import pathlib
-
-          p = pathlib.Path("package/extra/luci-app-timecontrol/htdocs/luci-static/resources/view/timecontrol/rules.js")
-          if p.exists():
-              s = p.read_text(encoding="utf-8")
-              if "'require network';" not in s:
-                  s = s.replace("'require rpc';\n", "'require rpc';\n'require network';\n", 1)
-              old = """	callHostHints: rpc.declare({
-          		object: 'luci-rpc',
-          		method: 'getHostHints',
-          		expect: { '': {} }
-          	}),
-
-          """
-              if old in s:
-                  s = s.replace(old, "", 1)
-              s = s.replace("\t\t\tthis.callHostHints(),\n", "\t\t\tnetwork.getHostHints(),\n", 1)
-              p.write_text(s, encoding="utf-8")
-              print("已修复 luci-app-timecontrol 的 getHostHints 调用")
-          PY
 
       - name: 叠加 files/ 覆盖层
         run: |
@@ -473,11 +436,12 @@ jobs:
 
           ## 预装包含
 
-          - ONU 菜单（naoki66/OpenWrt_ONU_CONFIG）：状态、硬件身份、认证、Internet/IPTV/Voice 配置
-          - 主题：Argon（默认）、Bootstrap；移除 Maofan、Footstrap
+          - 管理菜单：上游默认 PON 菜单 + naoki66 ONU 菜单（ONU Authentication/Hardware 等）
+          - 主题：jerrykuku Argon（默认）、Bootstrap（基础回退）
           - 软件包页（系统 → 软件包）
           - 时区 Asia/Shanghai、简体中文、国内 NTP
-          - Tailscale NG、上网时间控制、KMS 服务器（Vlmcsd）、网络唤醒、SmartDNS、NATMap、GitHub 加速（ghboost）、Hqos、RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等
+          - Airoha NPU 状态页、USB 3.0/2.0 与存储、内核 eBPF/BTF、常用底层模块
+          - 不预装多余第三方软件；后续可通过软件包页自行安装
 
           ## 说明
 
