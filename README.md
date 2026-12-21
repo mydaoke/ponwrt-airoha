@@ -60,7 +60,7 @@ Release 只保留最近 3 个版本。
   build.yml              固件构建：检查上游 → 编译 → 发布 Release
 configs/
   devices/an7581.config  设备范围：只保留 Nokia XG-040G-MD
-  custom.config          自定义覆盖层（默认 PON 菜单、Argon 主题、预装软件、时区等）
+  custom.config          自定义覆盖层（ONU 菜单、Argon 主题、预装软件、时区等）
 scripts/
   check-upstream.sh      三个上游提交 → 发布标签
   configure.sh           合并配置（上游基线 + 设备范围 + 自定义）
@@ -82,7 +82,10 @@ docs/                    固件、软件包、声明文档
 |---|---|
 | [pbs05/ponwrt](https://github.com/pbs05/ponwrt) | 固件源码（ImmortalWrt 衍生，GPL-2.0） |
 | [pbs05/openwrt-pon-drivers](https://github.com/pbs05/openwrt-pon-drivers) | PON 驱动 |
-| [pbs05/openwrt-pon-userspace](https://github.com/pbs05/openwrt-pon-userspace) | PON 用户态（固件默认，含 PON 菜单） |
+| [naoki66/OpenWrt_ONU_CONFIG](https://github.com/naoki66/OpenWrt_ONU_CONFIG) | PON 用户态（含 ONU 管理菜单） |
+| [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd) | rtp2httpd 与 LuCI 支持 |
+| [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon) | Argon 主题（默认主题） |
+| [gaobin89/luci-app-timecontrol](https://github.com/gaobin89/luci-app-timecontrol) | 上网时间控制 |
 
 每次构建都会锁定到三个仓库的具体提交，发布标签由三个提交哈希计算得出。
 

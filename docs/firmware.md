@@ -7,7 +7,7 @@
 - 上游：[pbs05/ponwrt](https://github.com/pbs05/ponwrt)，每次构建锁定到具体提交
 - 只编译 **Nokia XG-040G-MD**（`nokia_xg-040g-md-ubi`）
 - 预装软件由上游 `configs/an7581.config`、`configs/release.config` 和本仓库
-  `configs/custom.config` 合并决定，主要包括固件默认 PON 菜单、Argon 默认主题、Tailscale NG、
+  `configs/custom.config` 合并决定，主要包括 ONU 管理菜单、Argon 默认主题、Tailscale NG、
   上网时间控制、KMS 服务器（Vlmcsd）、网络唤醒、SmartDNS、NATMap、GitHub 加速（ghboost）、Hqos、
   RTP2HTTPD、Ttyd、DDNS、Diskman、CPU 频率等；完整列表见 [packages.md](packages.md)
 - 每次构建使用 GitHub Actions 缓存（ccache、host / toolchain、下载目录），后续编译更快
@@ -68,7 +68,7 @@ Release 只保留最近 3 个版本。
 
 全新刷入后 PON 一般**注册不上**，需要先写入原厂校准：
 
-- 位置：LuCI → **网络 → PON → 配置 / 硬件身份**
+- 位置：LuCI → **ONU → Authentication / Hardware**
 - 需要 `bosa` / `ri` 等校准文件，从原厂固件里备份出来
 - 写入后重启，再去做认证
 
@@ -76,7 +76,7 @@ Release 只保留最近 3 个版本。
 
 ## 八、拨号 / 上网
 
-- 认证：LuCI → **网络 → PON → 配置**（GPON SN / 密码、EPON 逻辑 ID）
+- 认证：LuCI → **ONU → Authentication**（GPON SN / 密码、EPON 逻辑 ID）
 - 拨号：**网络 → 接口**，PPPoE 或 DHCP
 - 认证成功但没网 → 检查 VLAN、看 `pon-status` 页的光功率
 
@@ -86,7 +86,7 @@ Release 只保留最近 3 个版本。
 
 | 类别 | 内容 |
 |---|---|
-| PON 菜单 | `luci-app-pon` + 中文（固件默认）、`luci-app-airoha-npu`、`airoha-ponctl` / `airoha-pond` |
+| ONU 菜单 | `luci-app-onu` + 中文、`luci-app-pon-status`、`luci-app-airoha-npu`、`airoha-ponctl` / `airoha-pond` |
 | 主题 | `luci-theme-argon`（默认）、`luci-theme-bootstrap`；已移除 Maofan、Footstrap |
 | 网络 | `luci-app-ddns`、`dnsmasq-full`、`luci-app-firewall`、`luci-app-hqos`、`luci-app-rtp2httpd` + `rtp2httpd`、`luci-app-ttyd` |
 | 组网 / 控制 | `tailscale`、`luci-app-tailscale-ng` + 中文、`luci-app-timecontrol` |
@@ -125,7 +125,7 @@ CONFIG_PACKAGE_luci-i18n-xxx-zh-cn=y
 | 现象 | 排查 |
 |---|---|
 | 刷完起不来 | 用 `initramfs-recovery.itb` 进 Web 恢复，再刷 sysupgrade |
-| PON 注册不上 | 先确认校准数据写了（网络 → PON → 配置 / 硬件身份） |
+| PON 注册不上 | 先确认校准数据写了（ONU → Authentication / Hardware） |
 | `apk update` 有 404 警告 | `94-clean-feeds` 没跑（升级后首次启动才跑），可手动注释对应行 |
 | 想退回旧版本 | Release 里保留最近 3 个版本，直接刷旧的 `.itb` |
 

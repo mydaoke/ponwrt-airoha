@@ -17,7 +17,7 @@
 
 | 类别 | 包 | 作用 |
 |---|---|---|
-| PON 菜单 | `luci-app-pon` + 中文（固件默认） | PON 状态、配置、硬件身份与调试日志 |
+| ONU 菜单 | `luci-app-onu` + 中文、`luci-app-pon-status` | ONU 状态、硬件身份、认证、Internet/IPTV/Voice 配置与光功率状态 |
 | PON / 硬件 | `luci-app-airoha-npu`、`airoha-ponctl`、`airoha-pond`、`airoha-pon-debug`、`airoha-en7581-npu-firmware`、`airoha-en8811h-firmware`、`kmod-airoha-xpon`、`kmod-airoha-pon-frontend` | PON 用户态、驱动、调试与 NPU |
 | 主题 | `luci-theme-argon`、`luci-theme-bootstrap` | Argon 默认主题；已移除 Maofan、Footstrap |
 | Tailscale NG | `tailscale`、`luci-app-tailscale-ng` + 中文 | Tailscale 组网与 LuCI 管理 |
@@ -47,8 +47,10 @@
 |---|---|
 | Tailscale NG | [vad-b/luci-app-tailscale-ng](https://github.com/vad-b/luci-app-tailscale-ng) |
 | 上网时间控制 | [gaobin89/luci-app-timecontrol](https://github.com/gaobin89/luci-app-timecontrol) |
-| PON 用户态（固件默认） | [pbs05/openwrt-pon-userspace](https://github.com/pbs05/openwrt-pon-userspace) |
+| PON 用户态与 ONU 菜单 | [naoki66/OpenWrt_ONU_CONFIG](https://github.com/naoki66/OpenWrt_ONU_CONFIG) |
 | PON 驱动 | [pbs05/openwrt-pon-drivers](https://github.com/pbs05/openwrt-pon-drivers) |
+| rtp2httpd / LuCI 支持 | [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd) |
+| Argon 主题 | [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon) |
 | GitHub 加速 | [wzdddyy/luci-app-ghboost](https://github.com/wzdddyy/luci-app-ghboost) |
 | Airoha NPU 状态页 | [rchen14b/luci-app-airoha-npu](https://github.com/rchen14b/luci-app-airoha-npu) |
 | 其它社区应用 | ImmortalWrt / OpenWrt feeds |

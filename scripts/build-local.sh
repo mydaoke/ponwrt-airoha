@@ -16,6 +16,7 @@ case "$TARGET" in
 esac
 
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+USERSPACE_REPO="${USERSPACE_REPO:-naoki66/OpenWrt_ONU_CONFIG}"
 
 if [ ! -d "$SRC/.git" ]; then
   echo "==> 克隆 pbs05/ponwrt 到 $SRC"
@@ -24,6 +25,10 @@ fi
 
 cd "$SRC"
 echo "==> 当前上游提交：$(git log -1 --format='%h %ci %s')"
+
+echo "==> 切换 PON 用户态 feed"
+sed -i "s|https://github.com/pbs05/openwrt-pon-userspace.git|https://github.com/${USERSPACE_REPO}.git|" feeds.conf.default
+grep pon_userspace feeds.conf.default
 
 echo "==> 更新并安装 feeds"
 ./scripts/feeds update -a
@@ -84,6 +89,19 @@ cp -a "$tmp/ghboost/luci-app-ghboost" package/extra/luci-app-ghboost
 rm -rf package/extra/luci-app-airoha-npu
 git clone --depth 1 https://github.com/rchen14b/luci-app-airoha-npu.git "$tmp/npu"
 cp -a "$tmp/npu" package/extra/luci-app-airoha-npu
+rm -rf package/extra/rtp2httpd package/extra/luci-app-rtp2httpd
+git clone --depth 1 https://github.com/stackia/rtp2httpd.git "$tmp/rtp2httpd"
+mkdir -p package/extra/rtp2httpd package/extra/luci-app-rtp2httpd
+cp -a "$tmp/rtp2httpd/openwrt-support/rtp2httpd/." package/extra/rtp2httpd/
+cp "$tmp/rtp2httpd/openwrt-support/rtp2httpd/Makefile.versioned" package/extra/rtp2httpd/Makefile
+cp -a "$tmp/rtp2httpd/openwrt-support/luci-app-rtp2httpd/." package/extra/luci-app-rtp2httpd/
+cp "$tmp/rtp2httpd/openwrt-support/luci-app-rtp2httpd/Makefile.versioned" package/extra/luci-app-rtp2httpd/Makefile
+rm -rf package/feeds/packages/rtp2httpd package/feeds/luci/luci-app-rtp2httpd
+rm -rf package/extra/luci-theme-argon
+git clone --depth 1 https://github.com/jerrykuku/luci-theme-argon.git "$tmp/argon"
+mkdir -p package/extra/luci-theme-argon
+cp -a "$tmp/argon/." package/extra/luci-theme-argon/
+rm -rf package/extra/luci-theme-argon/.git package/extra/luci-theme-argon/compat package/feeds/luci/luci-theme-argon
 rm -rf "$tmp"
 
 echo "==> 修复上网时间控制 Hosts 接口兼容"
