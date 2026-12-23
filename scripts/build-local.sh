@@ -82,18 +82,12 @@ git clone --depth 1 https://github.com/jerrykuku/luci-theme-argon.git "$tmp/argo
 mkdir -p package/extra/luci-theme-argon
 cp -a "$tmp/argon/." package/extra/luci-theme-argon/
 rm -rf package/extra/luci-theme-argon/.git package/extra/luci-theme-argon/compat package/feeds/luci/luci-theme-argon
-# naoki66 ONU 菜单：只取 LuCI 前端，后端继续用 pbs05 用户态
+# naoki66 ONU 菜单：PON 菜单已移除，保留 ONU 自带 helper 和二进制
 rm -rf package/extra/luci-app-onu
 git clone --depth 1 https://github.com/naoki66/OpenWrt_ONU_CONFIG.git "$tmp/onu"
 mkdir -p package/extra/luci-app-onu
 cp -a "$tmp/onu/luci-app-onu/." package/extra/luci-app-onu/
-rm -rf package/extra/luci-app-onu/.git package/extra/luci-app-onu/src
-rm -f package/extra/luci-app-onu/root/usr/libexec/airoha-pon-data \
-      package/extra/luci-app-onu/root/usr/libexec/pon-board-identity
-cp -f "$tmp/onu/luci-app-onu/root/usr/libexec/airoha-pon-data" \
-      feeds/pon_userspace/luci-app-pon/root/usr/libexec/airoha-pon-data
-cp -f "$tmp/onu/luci-app-onu/root/usr/libexec/pon-board-identity" \
-      feeds/pon_userspace/luci-app-pon/root/usr/libexec/pon-board-identity
+rm -rf package/extra/luci-app-onu/.git
 # Tailscale NG
 rm -rf package/extra/luci-app-tailscale-ng
 git clone --depth 1 https://github.com/vad-b/luci-app-tailscale-ng.git package/extra/luci-app-tailscale-ng

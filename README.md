@@ -82,7 +82,7 @@ docs/                    固件、软件包、声明文档
 |---|---|
 | [pbs05/ponwrt](https://github.com/pbs05/ponwrt) | 固件源码（ImmortalWrt 衍生，GPL-2.0） |
 | [pbs05/openwrt-pon-drivers](https://github.com/pbs05/openwrt-pon-drivers) | PON 驱动 |
-| [pbs05/openwrt-pon-userspace](https://github.com/pbs05/openwrt-pon-userspace) | PON 用户态（含 `luci-app-pon` 默认菜单） |
+| [pbs05/openwrt-pon-userspace](https://github.com/pbs05/openwrt-pon-userspace) | PON 用户态后端 |
 | [naoki66/OpenWrt_ONU_CONFIG](https://github.com/naoki66/OpenWrt_ONU_CONFIG) | ONU 管理菜单（`luci-app-onu`） |
 | [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon) | Argon 主题（默认主题） |
 | [rchen14b/luci-app-airoha-npu](https://github.com/rchen14b/luci-app-airoha-npu) | Airoha NPU/PPE 状态页 |

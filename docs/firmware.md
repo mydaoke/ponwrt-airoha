@@ -7,7 +7,7 @@
 - 上游：[pbs05/ponwrt](https://github.com/pbs05/ponwrt)，每次构建锁定到具体提交
 - 只编译 **Nokia XG-040G-MD**（`nokia_xg-040g-md-ubi`）
 - 预装软件由上游 `configs/an7581.config`、`configs/release.config` 和本仓库
-  `configs/custom.config` 合并决定，主要包括 PON/ONU 管理菜单、Airoha NPU 状态页、Argon 默认主题、
+  `configs/custom.config` 合并决定，主要包括 ONU 管理菜单、Airoha NPU 状态页、Argon 默认主题、
   USB 3.0/2.0 与存储、内核 eBPF/BTF、Tailscale NG、上网时间控制、KMS 服务器、网络唤醒、
   SmartDNS、NATMap、ghboost、RTP2HTTPD、Ttyd、DDNS 以及常用底层模块；完整列表见
   [packages.md](packages.md)
@@ -87,7 +87,7 @@ Release 只保留最近 3 个版本。
 
 | 类别 | 内容 |
 |---|---|
-| PON / ONU 菜单 | `luci-app-pon` + 中文、`luci-app-onu` + 中文、`luci-app-airoha-npu`、`airoha-ponctl` / `airoha-pond` |
+| ONU 菜单 | `luci-app-onu` + 中文、`luci-app-airoha-npu`、`airoha-ponctl` / `airoha-pond` |
 | 主题 | `luci-theme-argon`（jerrykuku，默认）、`luci-theme-bootstrap`（基础回退） |
 | USB 3.0 / 2.0 与存储 | `kmod-usb2` / `kmod-usb3`、`kmod-usb-storage*`、`kmod-usb-xhci-*`、`kmod-fs-ext4` / `exfat` / `ntfs3` / `vfat`、`usbutils`、`e2fsprogs` |
 | 内核 eBPF / BTF | 开启 `DEBUG_INFO_BTF`、`BPF_EVENTS`、`BPF_STREAM_PARSER`；`bpftool-minimal`、`kmod-sched-core` / `kmod-sched-bpf` |

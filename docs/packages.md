@@ -15,7 +15,6 @@
 
 | 类别 | 包/配置 | 作用 |
 |---|---|---|
-| PON 菜单 | `luci-app-pon` + 中文（pbs05 上游默认） | PON 状态、配置、硬件身份与调试日志 |
 | ONU 菜单 | `luci-app-onu` + 中文（naoki66 前端） | ONU 状态、硬件身份、认证、Internet/IPTV/Voice 配置 |
 | NPU 状态页 | `luci-app-airoha-npu` | Airoha SoC NPU、CPU、Frame Engine 状态 |
 | PON 用户态 | `airoha-pon-daemons`、`airoha-ponctl`、`airoha-pon-debug` | PON 用户态与调试工具 |
@@ -46,7 +45,7 @@
 |---|---|
 | 固件源码 | [pbs05/ponwrt](https://github.com/pbs05/ponwrt) |
 | PON 驱动 | [pbs05/openwrt-pon-drivers](https://github.com/pbs05/openwrt-pon-drivers) |
-| PON 用户态 / PON 菜单 | [pbs05/openwrt-pon-userspace](https://github.com/pbs05/openwrt-pon-userspace) |
+| PON 用户态（后端） | [pbs05/openwrt-pon-userspace](https://github.com/pbs05/openwrt-pon-userspace) |
 | ONU 菜单 | [naoki66/OpenWrt_ONU_CONFIG](https://github.com/naoki66/OpenWrt_ONU_CONFIG) |
 | Argon 主题 | [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon) |
 | NPU 状态页 | [rchen14b/luci-app-airoha-npu](https://github.com/rchen14b/luci-app-airoha-npu) |
