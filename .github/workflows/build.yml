@@ -38,7 +38,7 @@ env:
   PONWRT_REF: master
   DRIVERS_REPO: pbs05/openwrt-pon-drivers
   DRIVERS_REF: main
-  # 使用上游 pbs05 PON 用户态；ONU 菜单单独从 naoki66 拉取
+  # 使用上游 pbs05 PON 用户态与固件默认 PON 菜单
   USERSPACE_REPO: pbs05/openwrt-pon-userspace
   USERSPACE_REF: main
   KEEP_RELEASES: "3"
@@ -195,12 +195,6 @@ jobs:
           rm -rf package/extra/luci-theme-argon/.git package/extra/luci-theme-argon/compat
           rm -rf package/feeds/luci/luci-theme-argon
 
-          # naoki66 ONU 管理菜单：PON 菜单已移除，保留 ONU 自带 helper 和二进制
-          rm -rf package/extra/luci-app-onu
-          git clone --depth 1 https://github.com/naoki66/OpenWrt_ONU_CONFIG.git "$tmp/onu"
-          mkdir -p package/extra/luci-app-onu
-          cp -a "$tmp/onu/luci-app-onu/." package/extra/luci-app-onu/
-          rm -rf package/extra/luci-app-onu/.git
           # Tailscale NG
           rm -rf package/extra/luci-app-tailscale-ng
           git clone --depth 1 https://github.com/vad-b/luci-app-tailscale-ng.git package/extra/luci-app-tailscale-ng
@@ -474,7 +468,7 @@ jobs:
 
           ## 预装包含
 
-          - 管理菜单：ONU 菜单（naoki66/OpenWrt_ONU_CONFIG，含 ONU Authentication/Hardware 等）
+          - 管理菜单：固件默认 PON 菜单（luci-app-pon，含状态/配置/硬件身份/调试日志）
           - 主题：jerrykuku Argon（默认）、Bootstrap（基础回退）
           - 软件包页（系统 → 软件包）
           - Tailscale NG、上网时间控制、KMS 服务器、网络唤醒、SmartDNS、NATMap、ghboost、RTP2HTTPD、Ttyd、DDNS
@@ -486,7 +480,7 @@ jobs:
 
           - 目标平台：\`${TARGETS}\`
           - 设备：Nokia XG-040G-MD（\`nokia_xg-040g-md-ubi\`）
-          - 全新刷入后 PON 一般注册不上，需要先写入原厂的 \`bosa\` / \`ri\` 校准数据（ONU → Authentication / Hardware）
+          - 全新刷入后 PON 一般注册不上，需要先写入原厂的 \`bosa\` / \`ri\` 校准数据（网络 → PON → 配置 / 硬件身份）
           - 本仓库不含源码树，构建过程由 [\`${BUILD_REPO}\`](https://github.com/${BUILD_REPO}) 的工作流复现
           - 标签 \`${TAG}\` 由三个上游提交的哈希生成，同名标签已存在说明这次没有新提交
           EOF

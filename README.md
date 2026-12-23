@@ -6,6 +6,7 @@ Nokia **XG-040G-MD**（Airoha AN7581）光猫的固件云端编译，基于
 - 仓库里**没有源码树**，只有工作流、配置和脚本，全部公开可查
 - 只有一条流水线：**PonWrt 云编译**（产出 `.itb`）
 - 只编译 **Nokia XG-040G-MD**（`nokia_xg-040g-md-ubi`）一台设备
+- 管理菜单：保留固件默认 PON 菜单（`luci-app-pon`）
 - 每周一 01:00（北京时间）检查上游，有更新才编，没更新直接跳过
 - 推送不会触发构建，改配置后需要手动 `Run workflow`
 
@@ -82,8 +83,7 @@ docs/                    固件、软件包、声明文档
 |---|---|
 | [pbs05/ponwrt](https://github.com/pbs05/ponwrt) | 固件源码（ImmortalWrt 衍生，GPL-2.0） |
 | [pbs05/openwrt-pon-drivers](https://github.com/pbs05/openwrt-pon-drivers) | PON 驱动 |
-| [pbs05/openwrt-pon-userspace](https://github.com/pbs05/openwrt-pon-userspace) | PON 用户态后端 |
-| [naoki66/OpenWrt_ONU_CONFIG](https://github.com/naoki66/OpenWrt_ONU_CONFIG) | ONU 管理菜单（`luci-app-onu`） |
+| [pbs05/openwrt-pon-userspace](https://github.com/pbs05/openwrt-pon-userspace) | PON 用户态（含 `luci-app-pon` 默认菜单） |
 | [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon) | Argon 主题（默认主题） |
 | [rchen14b/luci-app-airoha-npu](https://github.com/rchen14b/luci-app-airoha-npu) | Airoha NPU/PPE 状态页 |
 | [vad-b/luci-app-tailscale-ng](https://github.com/vad-b/luci-app-tailscale-ng) | Tailscale NG 管理页面 |
@@ -92,7 +92,7 @@ docs/                    固件、软件包、声明文档
 | [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd) | RTP2HTTPD 与 LuCI 支持 |
 
 每次构建会锁定固件、PON 驱动、PON 用户态三个上游仓库的具体提交，发布标签由这三个提交哈希计算得出；
-ONU 菜单、Argon 主题、NPU 状态页、Tailscale NG、上网时间控制、ghboost、rtp2httpd 在构建时
+PON 菜单、Argon 主题、NPU 状态页、Tailscale NG、上网时间控制、ghboost、rtp2httpd 在构建时
 从各自上游仓库拉取。
 
 ## 文档

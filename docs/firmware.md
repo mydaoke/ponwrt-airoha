@@ -7,7 +7,7 @@
 - 上游：[pbs05/ponwrt](https://github.com/pbs05/ponwrt)，每次构建锁定到具体提交
 - 只编译 **Nokia XG-040G-MD**（`nokia_xg-040g-md-ubi`）
 - 预装软件由上游 `configs/an7581.config`、`configs/release.config` 和本仓库
-  `configs/custom.config` 合并决定，主要包括 ONU 管理菜单、Airoha NPU 状态页、Argon 默认主题、
+  `configs/custom.config` 合并决定，主要包括 PON 管理菜单、Airoha NPU 状态页、Argon 默认主题、
   USB 3.0/2.0 与存储、内核 eBPF/BTF、Tailscale NG、上网时间控制、KMS 服务器、网络唤醒、
   SmartDNS、NATMap、ghboost、RTP2HTTPD、Ttyd、DDNS 以及常用底层模块；完整列表见
   [packages.md](packages.md)
@@ -59,6 +59,7 @@ Release 只保留最近 3 个版本。
 | `92-ponwrt-defaults` | 时区 `Asia/Shanghai`、国内 NTP、LuCI 默认简体中文 |
 | `93-remove-target-feed` | 去掉官方 target 源 |
 | `94-clean-feeds` | 注释掉公开镜像上不存在的 feed（`pon_drivers` / `pon_userspace` / `video`），避免 `apk update` 刷 404 警告 |
+| `99-luci-theme-argon` | 将 Argon 设为默认主题，清理已移除主题的残留设置（保留 Bootstrap 回退） |
 
 ## 六、登录
 
@@ -69,7 +70,7 @@ Release 只保留最近 3 个版本。
 
 全新刷入后 PON 一般**注册不上**，需要先写入原厂校准：
 
-- 位置：LuCI → **ONU → Authentication / Hardware**
+- 位置：LuCI → **网络 → PON → 配置 / 硬件身份**
 - 需要 `bosa` / `ri` 等校准文件，从原厂固件里备份出来
 - 写入后重启，再去做认证
 
@@ -77,9 +78,9 @@ Release 只保留最近 3 个版本。
 
 ## 八、拨号 / 上网
 
-- 认证：LuCI → **ONU → Authentication**（GPON SN / 密码、EPON 逻辑 ID）
+- 认证：LuCI → **网络 → PON → 配置**（GPON SN / 密码、EPON 逻辑 ID）
 - 拨号：**网络 → 接口**，PPPoE 或 DHCP
-- 认证成功但没网 → 检查 VLAN、看 `pon-status` 页的光功率
+- 认证成功但没网 → 检查 VLAN、看 PON → 状态页的光功率
 
 ## 九、预装了什么
 
@@ -87,7 +88,7 @@ Release 只保留最近 3 个版本。
 
 | 类别 | 内容 |
 |---|---|
-| ONU 菜单 | `luci-app-onu` + 中文、`luci-app-airoha-npu`、`airoha-ponctl` / `airoha-pond` |
+| PON 菜单 | `luci-app-pon` + 中文、`luci-app-airoha-npu`、`airoha-ponctl` / `airoha-pond` |
 | 主题 | `luci-theme-argon`（jerrykuku，默认）、`luci-theme-bootstrap`（基础回退） |
 | USB 3.0 / 2.0 与存储 | `kmod-usb2` / `kmod-usb3`、`kmod-usb-storage*`、`kmod-usb-xhci-*`、`kmod-fs-ext4` / `exfat` / `ntfs3` / `vfat`、`usbutils`、`e2fsprogs` |
 | 内核 eBPF / BTF | 开启 `DEBUG_INFO_BTF`、`BPF_EVENTS`、`BPF_STREAM_PARSER`；`bpftool-minimal`、`kmod-sched-core` / `kmod-sched-bpf` |
@@ -100,7 +101,7 @@ Release 只保留最近 3 个版本。
 
 其余是上游带出的基础组件（内核、`base-files`、`dnsmasq`、`firewall4`、`odhcpd`、
 PON 驱动等）。除上述指定组件外，不再预装 Hqos、Diskman、CPU 频率、zram、htop、coremark 等
-其它额外第三方软件。完整说明见 [packages.md](packages.md)。
+其它额外第三方软件。naoki66 ONU 菜单已移除，仅保留固件默认 PON 菜单。完整说明见 [packages.md](packages.md)。
 
 ## 十、添加额外功能
 
@@ -128,7 +129,7 @@ CONFIG_PACKAGE_luci-i18n-xxx-zh-cn=y
 | 现象 | 排查 |
 |---|---|
 | 刷完起不来 | 用 `initramfs-recovery.itb` 进 Web 恢复，再刷 sysupgrade |
-| PON 注册不上 | 先确认校准数据写了（ONU → Authentication / Hardware） |
+| PON 注册不上 | 先确认校准数据写了（网络 → PON → 配置 / 硬件身份） |
 | `apk update` 有 404 警告 | `94-clean-feeds` 没跑（升级后首次启动才跑），可手动注释对应行 |
 | 想退回旧版本 | Release 里保留最近 3 个版本，直接刷旧的 `.itb` |
 

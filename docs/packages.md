@@ -8,14 +8,15 @@
 
 - 上游 [pbs05/ponwrt](https://github.com/pbs05/ponwrt) 的
   `configs/an7581.config` + `configs/release.config`
-- 本仓库的 `configs/custom.config`（PON/ONU 菜单、Argon、USB、eBPF/BTF、底层模块）
+- 本仓库的 `configs/custom.config`（PON 菜单、Argon、USB、eBPF/BTF、底层模块）
+- naoki66 ONU 配置不再使用
 - 只编译 Nokia XG-040G-MD UBI（`configs/devices/an7581.config`）
 
 ## 二、保留的组件
 
 | 类别 | 包/配置 | 作用 |
 |---|---|---|
-| ONU 菜单 | `luci-app-onu` + 中文（naoki66 前端） | ONU 状态、硬件身份、认证、Internet/IPTV/Voice 配置 |
+| PON 菜单 | `luci-app-pon` + 中文（固件默认） | PON 状态、配置、硬件身份与调试日志 |
 | NPU 状态页 | `luci-app-airoha-npu` | Airoha SoC NPU、CPU、Frame Engine 状态 |
 | PON 用户态 | `airoha-pon-daemons`、`airoha-ponctl`、`airoha-pon-debug` | PON 用户态与调试工具 |
 | PON 驱动 | `kmod-airoha-xpon`、`kmod-airoha-pon-frontend` | PON 内核驱动 |
@@ -45,8 +46,7 @@
 |---|---|
 | 固件源码 | [pbs05/ponwrt](https://github.com/pbs05/ponwrt) |
 | PON 驱动 | [pbs05/openwrt-pon-drivers](https://github.com/pbs05/openwrt-pon-drivers) |
-| PON 用户态（后端） | [pbs05/openwrt-pon-userspace](https://github.com/pbs05/openwrt-pon-userspace) |
-| ONU 菜单 | [naoki66/OpenWrt_ONU_CONFIG](https://github.com/naoki66/OpenWrt_ONU_CONFIG) |
+| PON 用户态 / PON 菜单 | [pbs05/openwrt-pon-userspace](https://github.com/pbs05/openwrt-pon-userspace) |
 | Argon 主题 | [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon) |
 | NPU 状态页 | [rchen14b/luci-app-airoha-npu](https://github.com/rchen14b/luci-app-airoha-npu) |
 | Tailscale NG | [vad-b/luci-app-tailscale-ng](https://github.com/vad-b/luci-app-tailscale-ng) |
